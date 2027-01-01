@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Haftalık proje föyü</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1e23);--ink:light-dark(#1c2024,#e9ecef);--mut:light-dark(#56606a,#aab3bc);--line:light-dark(#d5d9dd,#3b4149);--acc:light-dark(#9c1c1c,#f2cf3a);--on:light-dark(#ffffff,#1b1e23);--paper:light-dark(#fbfbf8,#121417);--wire:light-dark(#0b7a3b,#45c8dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header{background:var(--acc);color:var(--on)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap}
+header a{color:inherit;text-decoration:none;font-weight:600;font-size:18px;padding:10px 0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.06;font-weight:600;margin:6px 0 14px;text-wrap:balance}
+h2{font-size:25px;line-height:1.2;font-weight:600;margin:0 0 14px}
+h3{font-size:18px;line-height:1.3;font-weight:600;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--acc)}
+.mut{color:var(--mut)}small,.sm{font-size:14px}
+.lead{font-size:18px;color:var(--acc);font-weight:500;margin:0}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;padding:34px 0 40px;align-items:center}
+section{padding:30px 0;border-top:1px solid var(--line)}
+.fig{background:var(--paper);border:1px solid var(--line);overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto}
+svg text{font-family:'IBM Plex Sans',sans-serif;fill:var(--ink)}
+.w{fill:none;stroke:var(--wire);stroke-width:1.5}.p{fill:none;stroke:var(--acc);stroke-width:1.6}
+.pf{fill:var(--acc);stroke:var(--acc)}.wf{fill:var(--wire)}.bx{fill:var(--bg);stroke:var(--acc);stroke-width:1.6}
+svg .net{fill:var(--wire);font-weight:500}svg .num{fill:var(--mut)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--acc);color:var(--on);text-decoration:none;font:500 16px 'IBM Plex Sans',sans-serif;border:1px solid var(--acc);border-radius:4px;cursor:pointer}
+.btn.g{background:transparent;color:var(--ink)}
+.btn.g[aria-pressed=true]{background:var(--acc);color:var(--on)}
+:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 18px;font-weight:500}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:0 0 12px}
+.sk b{font-weight:600}.sk i{grid-column:1/-1;height:12px;background:var(--line);display:block}
+.sk i u{display:block;height:100%;background:var(--acc)}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.list{list-style:none;margin:0;padding:0}
+.list a{display:grid;grid-template-columns:104px minmax(0,1fr) 210px;gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;align-items:baseline}
+.list a:hover h3{color:var(--acc);text-decoration:underline}
+.list p{margin:0}
+.now{color:var(--acc);font-weight:600}
+.toc{display:flex;gap:20px;overflow-x:auto;padding:4px 0;border-top:1px solid var(--line)}
+.toc a{flex:none;padding:11px 0;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top;overflow-wrap:anywhere}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+pre{background:var(--paper);border:1px solid var(--line);padding:14px;overflow-x:auto;margin:0 0 12px;line-height:1.5}
+ol,ul.t{padding-left:22px;margin:0 0 14px;max-width:75ch}li{margin:0 0 8px}
+.box{border:2px solid var(--acc);padding:20px 22px;background:var(--paper)}
+.item{padding:14px 0;border-top:1px solid var(--line)}.item:first-of-type{border-top:0;padding-top:4px}
+.item p{margin:0 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--acc);border-radius:22px;text-decoration:none;font-size:15px;font-weight:500}
+.warn{border:2px solid var(--acc);padding:16px 20px;margin:0 0 16px}.warn p:last-child{margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+[hidden]{display:none!important}
+.done{color:var(--wire);font-weight:600}
+.tam{border:1px solid var(--line);background:var(--paper);padding:16px 18px}.tam p{margin:0 0 10px}.tam p:empty{display:none}.tam p:last-child{margin:0}
+.tam .row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 10px}
+.tam input{font:16px 'IBM Plex Sans',sans-serif;min-height:46px;padding:0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--mut);border-radius:4px}
+.takim{margin-top:16px}.takim summary{min-height:46px;padding:10px 0;font-weight:600;color:var(--acc);cursor:pointer}
+.btn:disabled{cursor:default;opacity:.6}
+footer{border-top:1px solid var(--line);padding:24px 0 40px}
+@media(max-width:1100px){.hero.a{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:800px){.hero,.two{grid-template-columns:minmax(0,1fr);gap:22px}.hero{padding:22px 0 28px}.list a{grid-template-columns:minmax(0,1fr)}.wrap{padding:0 16px}.box{padding:16px}}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";color:var(--mut)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="#">Haftalık proje föyü</a><span id="hafta"></span></div></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap sm mut">
+<p>Devreler fiziksel olarak kurulup denenmedi. Kritik pin ve değerler üretici belgeleriyle, sembol ve footprint adları KiCad 10.0.8 kütüphanesiyle karşılaştırıldı. Netlist'ler LTspice 26.1.1'de çalıştırıldı.</p>
+<p>Mağaza bağlantıları 30 Aralık 2026'da açılıp ürün adları kontrol edildi. Fiyat ve stok değişir, sipariş öncesi mağazadan bak.</p>
+</div></footer>
+<script>
+{
+/* ---------- Ortak yardımcılar ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Şema çizimi: 1 birim = 10 px ----------
+ ['W','x,y x,y'] hat  ['.',x,y] düğüm  ['G',x,y] toprak  ['V',x,y,ad] besleme
+ ['N',x,y,ad,'l'|'r'] net etiketi  ['T',x,y,yazı]
+ [tip,x,y,yön,ref,değer] iki uçlu eleman, boyu 4 birim (yön: r d l u)
+ ['Q',x,y,ref,değer,ters] NMOS: kapı x,y; uçlar x+3,y-2 ve x+3,y+2
+ ['O',x,y,ref,değer] karşılaştırıcı: + x,y; - x,y+4; çıkış x+8,y+2
+ ['ic',x,y,w,h,ref,ad,{L,R,T,B}] pin yazımı: 'no:ad@konum=net' */
+const tx=(x,y,s,a='start',c='',z=12)=>`<text x="${x*10}" y="${y*10}" text-anchor="${a}" font-size="${z}" class="${c}">${esc(s)}</text>`;
+const ln=(p,c='w')=>`<polyline class="${c}" points="${p.trim().split(/\s+/).map(q=>q.split(',').map(n=>n*10).join()).join(' ')}"/>`;
+const SYM={
+R:'<path class="w" d="M0 0H8M32 0H40"/><rect class="p" x="8" y="-5" width="24" height="10"/>',
+C:'<path class="w" d="M0 0H17M23 0H40"/><path class="p" d="M17 -9V9M23 -9V9"/>',
+E:'<path class="w" d="M0 0H17M23 0H40"/><path class="p" d="M17 -9V9M27 -9Q19 0 27 9M9 -9V-3M6 -6H12"/>',
+L:'<path class="w" d="M0 0H6M34 0H40"/><path class="p" d="M6 0a3.5 4 0 0 1 7 0a3.5 4 0 0 1 7 0a3.5 4 0 0 1 7 0a3.5 4 0 0 1 7 0"/>',
+D:'<path class="w" d="M0 0H13M27 0H40"/><path class="pf" d="M13 -7L27 0L13 7Z"/><path class="p" d="M27 -8V8"/>',
+S:'<path class="w" d="M0 0H13M27 0H40"/><path class="pf" d="M13 -7L27 0L13 7Z"/><path class="p" d="M23 -5V-8H27V8H31V5"/>',
+X:'<path class="w" d="M0 0H13M27 0H40"/><path class="pf" d="M13 -7L27 0L13 7Z"/><path class="p" d="M27 -8V8M20 -10l5 -6M26 -10l5 -6"/>',
+B:'<path class="w" d="M0 0H17M23 0H40"/><path class="p" d="M17 -10V10M23 -5V5M8 -9V-3M5 -6H11"/>',
+M:'<path class="w" d="M0 0H6M34 0H40"/><circle class="p" cx="20" cy="0" r="14"/><path class="p" d="M15 5V-5L20 1L25 -5V5"/>',
+K:'<path class="w" d="M0 0H11M29 0H40"/><circle class="p" cx="13" cy="0" r="2"/><circle class="p" cx="27" cy="0" r="2"/><path class="p" d="M11 -6H29M20 -6V-11"/>',
+P:'<path class="w" d="M0 0H8M32 0H40M20 -20V-10"/><rect class="p" x="8" y="-5" width="24" height="10"/><path class="pf" d="M20 -5L17 -11H23Z"/>'};
+const ROT={r:0,d:90,l:180,u:270};
+const draw=(W,H,els,title)=>{
+ const o=els.map(e=>{const [t,x,y]=e;
+  if(t==='W')return ln(x);
+  if(t==='.')return `<circle class="wf" cx="${x*10}" cy="${y*10}" r="3"/>`;
+  if(t==='G')return `<path class="w" d="M${x*10} ${y*10}v5M${x*10-8} ${y*10+5}h16M${x*10-5} ${y*10+9}h10M${x*10-2} ${y*10+13}h4"/>`;
+  if(t==='V')return `<path class="w" d="M${x*10} ${y*10}v-9M${x*10-4} ${y*10-5}l4 -5l4 5"/>`+tx(x,y-1.3,e[3],'middle','net',12);
+  if(t==='N')return tx(x+(e[4]==='l'?-.4:.4),y+.4,e[3],e[4]==='l'?'end':'start','net',12);
+  if(t==='T')return tx(x,y,e[3],'start','num',12);
+  if(t==='Q'){const X=x*10,Y=y*10,f=e[5];
+   return `<path class="w" d="M${X} ${Y}h12M${X+30} ${Y-20}v11M${X+30} ${Y+20}v-11"/><path class="p" d="M${X+12} ${Y-9}v18M${X+17} ${Y-11}v6M${X+17} ${Y-3}v6M${X+17} ${Y+5}v6M${X+17} ${Y-9}h13M${X+17} ${Y+9}h13M${X+17} ${Y}h13V${Y+(f?-9:9)}"/><path class="pf" d="M${X+18} ${Y}l7 -3v6z"/>`+tx(x+3.6,y-.1,e[3])+tx(x+3.6,y+1.3,e[4],'start','num',12);}
+  if(t==='O'){const X=x*10,Y=y*10;
+   return `<path class="w" d="M${X} ${Y}h15M${X} ${Y+40}h15M${X+65} ${Y+20}h15"/><path class="bx" d="M${X+15} ${Y-18}L${X+65} ${Y+20}L${X+15} ${Y+58}Z"/>`+tx(x+2,y+.4,'+')+tx(x+2,y+4.4,'−')+tx(x+2.2,y+2.4,e[3])+tx(x+4,y+6.6,e[4],'start','num',12)+tx(x+.3,y-.4,'3','start','num',11)+tx(x+.3,y+3.6,'2','start','num',11)+tx(x+7,y+1.6,'1','start','num',11);}
+  if(t==='ic'){const [,,,w,h,ref,name,P]=e;let s=`<rect class="bx" x="${x*10}" y="${y*10}" width="${w*10}" height="${h*10}"/>`+tx(x,P.T&&!P.B?y+h+1.5:y-.5,ref+'  '+name,'start','',12);
+   for(const d of 'LRTB')for(const q of P[d]||[]){let [,no='',nm,of,net]=q.match(/^(?:([^:@]*):)?([^@]*)@([\d.]+)(?:=(.*))?$/);const k=+of;if(no.length>3&&!/^P[A-C]/.test(no)&&d!=='B'){nm=d==='L'?nm+' ('+no+')':'('+no+') '+nm;no=''}
+    if(d==='L')s+=ln(`${x-2},${y+k} ${x},${y+k}`)+tx(x+.5,y+k+.4,nm,'start','',11)+tx(x-.3,y+k-.3,no,'end','num',10)+(net?tx(x-2.3,y+k+.4,net,'end','net',12):'');
+    if(d==='R')s+=ln(`${x+w},${y+k} ${x+w+2},${y+k}`)+tx(x+w-.5,y+k+.4,nm,'end','',11)+tx(x+w+.3,y+k-.3,no,'start','num',10)+(net?tx(x+w+2.3,y+k+.4,net,'start','net',12):'');
+    if(d==='T')s+=ln(`${x+k},${y-2} ${x+k},${y}`)+tx(x+k,y+1.3,nm,'middle','',11)+tx(x+k+.3,y-1,no,'start','num',10);
+    if(d==='B')s+=ln(`${x+k},${y+h} ${x+k},${y+h+2}`)+tx(x+k,y+h-.5,nm,'middle','',11)+tx(x+k+.3,y+h+1.2,no,'start','num',10)+(net?tx(x+k,y+h+3.1,net,'middle','net',12):'');}
+   return s;}
+  const [,,,dir,ref,val='']=e;let s=`<g transform="translate(${x*10} ${y*10}) rotate(${ROT[dir]})">${SYM[t]}</g>`;
+  if(dir==='r'||dir==='l'){const c=x+(dir==='r'?2:-2);s+=tx(c,y-1.3,ref+' '+val,'middle');}
+  else{const c=y+(dir==='d'?2:-2),lf=t==='P'?-1:1,dx=t==='M'?1.9:t==='X'?2.3:1.3;s+=tx(x+lf*dx,c-.1,ref,lf<0?'end':'start')+tx(x+lf*dx,c+1.2,val,lf<0?'end':'start','num',12);}
+  return s;}).join('');
+ return `<svg viewBox="0 0 ${W*10} ${H*10}" style="min-width:${W*9}px" role="img" aria-label="${esc(title)}">${o}</svg>`;};
+
+/* ---------- Blok diyagramı ---------- */
+const block=(B,title)=>{const bw=150,bh=54,gx=46,gy=26,at=n=>({x:10+n[1]*(bw+gx),y:10+n[2]*(bh+gy)});
+ const mc=Math.max(...B.n.map(n=>n[1])),mr=Math.max(...B.n.map(n=>n[2])),by=id=>B.n.find(n=>n[0]===id);
+ const back=B.l.some(l=>by(l[0])[1]>by(l[1])[1]),W=20+(mc+1)*bw+mc*gx,H=20+(mr+1)*bh+mr*gy+(back?26:0);
+ const L=B.l.map(([a,b])=>{const p=at(by(a)),q=at(by(b)),A=by(a),C=by(b);let d;
+  if(A[1]===C[1])d=p.y<q.y?`M${p.x+bw/2} ${p.y+bh}V${q.y}`:`M${p.x+bw/2} ${p.y}V${q.y+bh}`;
+  else if(A[1]<C[1]){const m=q.x-gx/2;d=`M${p.x+bw} ${p.y+bh/2}H${m}V${q.y+bh/2}H${q.x}`;}
+  else d=`M${p.x+bw/2} ${p.y+bh}V${H-10}H${q.x+bw/2}V${q.y+bh}`;
+  return `<path class="w" d="${d}" marker-end="url(#ok)"/>`;}).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" style="min-width:${Math.round(W*.86)}px;max-width:${Math.round(W*1.25)}px" role="img" aria-label="${esc(title)}"><defs><marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="wf" d="M0 0L10 5L0 10Z"/></marker></defs>${L}${B.n.map(n=>{const p=at(n);return `<rect class="bx" x="${p.x}" y="${p.y}" width="${bw}" height="${bh}"/><text x="${p.x+bw/2}" y="${p.y+23}" text-anchor="middle" font-size="14" font-weight="600">${esc(n[3])}</text><text class="num" x="${p.x+bw/2}" y="${p.y+41}" text-anchor="middle" font-size="12">${esc(n[4])}</text>`}).join('')}</svg>`;};
+
+/* ---------- Mağazalar ---------- */
+const SH={d:['Direnc.net','https://www.direnc.net/'],r:['Robotistan','https://www.robotistan.com/'],m:['Motorobit','https://www.motorobit.com/'],k:['Robolink','https://www.robolinkmarket.com/'],l:['LCSC','https://www.lcsc.com/product-detail/']};
+const shop=s=>{const k=s[0],v=s.slice(2);return [SH[k][0],SH[k][1]+v+(k==='l'?'.html':'')]};
+
+/* ---------- Tekrar eden malzeme ve footprint'ler ---------- */
+const RT='Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal',R8='Resistor_SMD:R_0805_2012Metric',C8='Capacitor_SMD:C_0805_2012Metric',CD='Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',CP='Capacitor_THT:CP_Radial_D10.0mm_P5.00mm',TB='TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal',UC='Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12';
+const ADP=['12 V 2 A adaptör','5,5 × 2,1 mm fiş',1,'Giriş beslemesi',['r:12v-2a-dc-adaptor-55mm-x-21mm-1-metre-kablolu','d:12v-2a-adaptor-priz-tipi']];
+const JACK=['DC jack, klemensli','5,5 × 2,1 mm',1,'Adaptörü karta bağlar',['r:klemens-girisli-dc-barrel-jack-dc-barrel-to-wire-jack']];
+const SOGUT=['Soğutucu','TO-220, küçük tip',1,'Isıyı dağıtır; bu boy yaklaşık 2 W içindir, fazlasında büyüğünü al',['d:to220-sogutucu','k:heatsink-sogutucu-to-220-vida-montaj']];
+const YUVA=['Pil yuvası','18650 tekli, PCB tipi',1,'Pile lehim yapmadan bağlar; KiCad footprint\'ini bunun ölçüsüyle karşılaştır',['r:18650-tekli-pil-yuvasi-pcb-tip','m:18650-single-battery-holder-pcb-mounted']];
+const TAKIM=[['Multimetre','UNI-T UT33C+ veya UT33D+',1,'Gerilim, direnç ve kısa devre ölçümü',['r:uni-t-ut33c-digital-multimeter','k:unit-ut-33d-dijital-multimetre']],['Havya','60 W, ısı ayarlı',1,'Lehimleme',['m:60w-temperature-adjustable-pen-soldering-iron-soldering-set']],['Lehim teli','0,75 mm, Sn60/Pb40',1,'Kurşunlu; havalandır, sonra ellerini yıka',['k:lehim-teli-60-40-075mm-100-gr','r:soldex-075-mm-200-gr-soldering-wire-60-sn-40-pb']],['Flux','RMA-223, 10 cc',1,'SMD lehimi kolaylaştırır',['d:rma-223-10cc-flux-krem','m:rma-223-syringe-cream-flux-10cc']],['Breadboard','830 delik',1,'PCB\'den önce deneme',['m:large-breadboard-830-pin']],['Jumper kablo','40\'lı, erkek-erkek ve erkek-dişi','1+1','Breadboard bağlantıları',['r:20cm-40-pin-m-m-jumper-wires','r:20cm-40-pin-m-f-jumper-wires']],['Direnç seti','1/4 W metal film, 600 adet',1,'Delikli projeler; listedeki değer sette yoksa ayrıca al',['d:1/4w-metal-film-direnc-paketi-600-adet','m:resistor-set-30-types-20-pieces-600-pieces-14w']],['SMD direnç seti','0805, 660 adet',1,'SMD projeler; değerleri sepetten önce kontrol et',['d:0805-smd-direnc-paketi-660-adet']],['Seramik kondansatör seti','10 çeşit, 300 adet',1,'Delikli projelerde filtre',['m:seramik-kondansator-seti-10-cesit-300-adet-kutulu']],['Header ve klemens','1×40 erkek ve dişi 2,54 mm, 2\'li klemens 5,08 mm','2+2+4','Kart bağlantıları',['m:1x40-male-header-40-pin-254mm-180-degree','d:1x40-180c-disi-header','d:1-numara-2li-klemens']],['USB veri kablosu','Kartının girişine göre USB-C, micro veya mini',1,'Yalnızca şarj eden kablo kart programlamaz',['r:type-c-to-usb-data-transfer-cable-en','k:mini-usb-kablo-8189']],['El aletleri','Yan keski, ince cımbız, tornavida, kumpas','1 takım','Montaj ve ölçü',[],'yan keski, SMD cımbız, dijital kumpas']];
+const NUC=['STM32 geliştirme kartı','NUCLEO-F411RE',1,'Denetleyici',['r:stm32-islemci-kiti-nucleo-f411re','d:st-nucleo-f411re-gelistirme-kiti','k:nucleo-64-stm32f411re-gelistirme-karti']];
+const DS={lm317:['LM317 (TI)','https://www.ti.com/lit/ds/symlink/lm317.pdf'],lm2596:['LM2596 (TI)','https://www.ti.com/lit/ds/symlink/lm2596.pdf'],ina219:['INA219 (TI)','https://www.ti.com/lit/ds/symlink/ina219.pdf'],drv:['DRV8871 (TI)','https://www.ti.com/lit/ds/symlink/drv8871.pdf'],ir:['IR2104 (Infineon)','https://www.infineon.com/assets/row/public/documents/24/49/infineon-ir2104-ds-en.pdf'],tp:['TP4056','https://dlnmh9ip6v2uc.cloudfront.net/datasheets/Prototyping/TP4056.pdf'],dw:['DW01A','https://hmsemi.com/downfile/DW01A.PDF'],lm393:['LM393 (TI)','https://www.ti.com/lit/ds/symlink/lm393.pdf'],c3:['ESP32-C3-WROOM-02 (Espressif)','https://www.espressif.com/sites/default/files/documentation/esp32-c3-wroom-02_datasheet_en.pdf'],ams:['AMS1117','http://www.advanced-monolithic.com/pdf/ds1117.pdf'],usb:['USBLC6-2 (ST)','https://www.st.com/resource/en/datasheet/usblc6-2.pdf'],bme:['BME280 (Bosch)','https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf'],ao:['AO3400A','https://www.aosmd.com/pdfs/datasheet/AO3400A.pdf'],ina181:['INA181 (TI)','https://www.ti.com/lit/ds/symlink/ina181.pdf'],flix:['Flix projesi','https://github.com/okalachev/flix']};
+
+/* ---------- Projeler. Yeni proje eklemek için diziye bir kayıt ekle. ---------- */
+const PRJ=[
+{id:'lm317',ad:'LM317 ayarlı güç kaynağı',sev:'Başlangıç',sure:'1 hafta sonu',
+ oz:'12 V adaptörden yaklaşık 1,25–10 V arası ayarlanabilen küçük bir tezgâh kaynağı.',
+ bag:'İki dirençle çıkış gerilimi ayarlamayı ve regülatörün neden ısındığını öğretir. Eleman sayısı az olduğu için KiCad\'e ilk adım olarak uygun.',
+ bec:[['Analog tasarım',40],['KiCad çizimi',35],['LTspice',25]],
+ blok:{n:[['a',0,0,'12 V adaptör','DC jack'],['b',1,0,'Giriş filtresi','C1 100 nF'],['c',2,0,'LM317T','1,25 V referans'],['d',3,0,'Çıkış','C2 1 µF, klemens'],['e',2,1,'Ayar bölücüsü','R1 240 Ω, RV1 2 kΩ']],l:[['a','b'],['b','c'],['c','d'],['e','c']]},
+ sema:[66,24,[['ic',2,7,5,7,'J1','12V',{R:['1:+@2','2:-@5']}],['W','9,9 18,9'],['W','9,12 10,12 10,13'],['G',10,13],['C',14,9,'d','C1','100nF'],['.',14,9],['G',14,13],['ic',20,6,10,6,'U1','LM317T',{L:['3:VI@3'],R:['2:VO@3'],B:['1:ADJ@5']}],['D',27,3,'l','D1','1N4007'],['W','23,3 17,3 17,9'],['W','27,3 34,3 34,9'],['.',17,9],['.',34,9],['W','32,9 56,9'],['R',38,9,'d','R1','240Ω'],['.',38,9],['W','38,13 38,16'],['W','25,14 25,15 44,15'],['E',29,15,'d','C3','10µF'],['.',29,15],['G',29,19],['.',38,15],['P',38,16,'d','RV1','2kΩ'],['W','40,18 40,15'],['.',40,15],['G',38,20],['D',44,15,'u','D2','1N4007'],['W','44,11 44,9'],['.',44,9],['C',51,9,'d','C2','1µF'],['.',51,9],['G',51,13],['ic',58,7,6,7,'J2','Çıkış',{L:['1:+@2','2:-@5']}],['W','56,12 56,13'],['G',56,13]]],
+ kic:[['U1','Regulator_Linear:LM317_TO-220','Package_TO_SOT_THT:TO-220-3_Vertical'],['R1','Device:R',RT],['RV1','Device:R_Potentiometer','Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical'],['C1, C2','Device:C',CD],['C3','Device:C_Polarized','Capacitor_THT:CP_Radial_D5.0mm_P2.00mm'],['D1, D2','Diode:1N4007','Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal'],['J1','Connector:Barrel_Jack_Switch','Connector_BarrelJack:BarrelJack_Horizontal'],['J2','Connector:Screw_Terminal_01x02',TB]],
+ adim:['A tuşuyla U1\'i yerleştir. Pin sırasına bak: 1 = ADJ, 2 = VO, 3 = VI. TO-220 gövdenin metal sırtı VO\'ya bağlıdır, toprağa değdirme.','R1\'i VO ile ADJ arasına, RV1\'i ADJ ile GND arasına koy. Potansiyometrenin orta ucunu üst uca bağla: böylece orta uç temassızlık yaparsa çıkış en kötü ihtimalle RV1\'in tam değerine gider.','J1\'in 3. bacağı (jak anahtarı) kullanılmıyor; bağlantı yok işareti (X) koy, yoksa ERC hata verir.','D1\'in katodu girişe, D2\'nin katodu çıkışa bakar. Kapasiteler boşalırken entegreyi korurlar.','PCB\'de R1\'i U1\'in VO bacağına yakın tut. Güç yollarını en az 1,5 mm yap ve GND için bakır dolgu (zone) kullan.'],
+ sp:{n:'RP değerini 240 Ω, 720 Ω ve 2 kΩ olarak tarar.',c:`* LM317 ayarli guc kaynagi (sadelestirilmis davranis modeli)
+V1 in 0 PULSE(0 12 1m 1m 1m 1 2)
+C1 in 0 100n
+B1 x 0 V=max(min(V(adj)+1.25,V(in)-2),0)
+Rx x out 0.05
+I1 0 adj 50u
+R1 out adj 240
+R2 adj 0 {RP}
+C2 out 0 1u
+RL out 0 100
+.step param RP list 240 720 2k
+.tran 0 20m 0 20u
+.end`,b:'V(out) yaklaşık 2,51 V, 5,03 V ve 10,0 V olur. 2 kΩ için formül 11,8 V verir, ama 12 V girişte regülatörün yaklaşık 2 V payı kaldığı için çıkış 10 V\'ta kesilir.',f:'Vout = 1,25 × (1 + RV1/R1) + 50 µA × RV1'},
+ mal:[['Ayarlı regülatör','LM317T, TO-220',1,'Çıkışı ayarlar',['d:lm317t-1-2v-37v-ayarlanabilir-voltaj-regulator-to220-3','r:lm317t-to220','m:lm317t-lineer-voltaj-regulatoru-to-220']],['Çok turlu trimpot','3296W, 2 kΩ',1,'Hassas ayar',['r:2k-cok-turlu-trimpot-dik-3296w-1-202','m:2k-trimpot-3296']],['Diyot','1N4007',2,'Entegreyi korur',['d:1n4007-diyot-mic','r:1n4007-1000v-1a-aksiyel-tipli-diyot-paketi-10-adet']],ADP,JACK,SOGUT,['Direnç','240 Ω, 1/4 W, %1',1,'Referans akımı',[],'240 ohm 1/4W direnç'],['Kondansatörler','100 nF, 1 µF, 10 µF/25 V','1+1+1','Filtre',[],'100nF seramik, 1uF seramik, 10uF 25V elektrolitik']],
+ on:['Enerji vermeden önce VI–GND ve VO–GND arasında kısa devre olmadığını multimetreyle ölç.','İlk denemeyi yüksüz yap; trimpotu çevirirken çıkışın 1,25 V civarından yukarı düzgün çıktığını gör.','Isı = (Vin − Vout) × I. 12 V\'tan 5 V\'a 0,5 A çekersen 3,5 W ısınır, soğutucu şart.'],ds:['lm317']},
+{id:'ntc-fan',ad:'NTC ile kodsuz fan kontrolü',sev:'Başlangıç',sure:'1 hafta sonu',
+ oz:'Mikrodenetleyici olmadan, sıcaklık eşiği aşılınca 12 V fanı çalıştıran analog devre.',
+ bag:'Kod yazmadan, yalnızca karşılaştırıcıyla karar veren devre kurmayı öğretir. Histerezisin neden gerektiğini fanda doğrudan görürsün.',
+ bec:[['Analog tasarım',45],['LTspice',30],['KiCad çizimi',25]],
+ blok:{n:[['a',0,0,'NTC bölücü','10 kΩ B3950'],['b',1,0,'LM393','Karşılaştırıcı'],['c',2,0,'IRFZ44N','Fan anahtarı'],['d',3,0,'12 V fan','40 × 40 mm'],['e',0,1,'Eşik ayarı','RV1 10 kΩ'],['f',1,1,'Histerezis','R3 100 kΩ']],l:[['a','b'],['b','c'],['c','d'],['e','b'],['f','b']]},
+ sema:[76,26,[['V',10,6,'+12V'],['R',10,6,'d','TH1','NTC 10k'],['W','10,10 10,14'],['R',10,14,'d','R1','10kΩ'],['G',10,18],['.',10,12],['W','10,12 28,12'],['V',20,17,'+12V'],['P',20,17,'d','RV1','10kΩ'],['G',20,21],['W','22,19 25,19 25,16 28,16'],['O',28,12,'U1A','LM393'],['W','26,12 26,8 30,8'],['.',26,12],['R',30,8,'r','R3','100kΩ'],['W','34,8 38,8 38,14'],['.',38,14],['W','36,14 46,14'],['V',42,8,'+12V'],['R',42,8,'d','R2','10kΩ'],['W','42,12 42,14'],['.',42,14],['Q',46,14,'Q1','IRFZ44N'],['G',49,16],['W','49,12 49,9'],['M',49,5,'d','M1','12V fan'],['V',49,5,'+12V'],['W','49,9 59,9'],['.',49,9],['D',59,9,'u','D1','1N4007'],['V',59,5,'+12V'],['V',67,6,'+12V'],['C',67,6,'d','C1','100nF'],['G',67,10],['T',53,20,'U1 pin 8: +12V, pin 4: GND'],['T',53,22,'U1B: pin 5, 6 → GND, 7 boş']]],
+ kic:[['U1','Comparator:LM393','Package_DIP:DIP-8_W7.62mm'],['TH1','Device:Thermistor_NTC','Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical'],['Q1','Transistor_FET:IRF540N (değeri IRFZ44N yaz)','Package_TO_SOT_THT:TO-220-3_Vertical'],['RV1','Device:R_Potentiometer','Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical'],['R1–R3','Device:R',RT],['C1','Device:C',CD],['D1','Diode:1N4007','Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal'],['M1','Motor:Fan',TB]],
+ adim:['LM393 KiCad\'de üç parçalı bir semboldür: A, B ve besleme (C). Üçünü de yerleştir, yoksa ERC besleme pini hatası verir.','KiCad 10 kütüphanesinde IRFZ44N sembolü yok. Bacak dizilimi aynı olan (1 = G, 2 = D, 3 = S) IRF540N sembolünü kullan, Value alanını değiştir.','LM393\'ün çıkışı açık kollektördür, yüksek seviyeyi kendisi veremez. R2 bu yüzden gerekli.','Kullanılmayan U1B\'nin girişlerini toprağa bağla, çıkışına X (bağlantı yok) işareti koy.','C1\'i U1\'in 8. bacağının dibine yerleştir.'],
+ sp:{n:'Sıcaklığı 25 °C\'den 60 °C\'ye çıkarıp geri indirir. V(t) sıcaklığı volt cinsinden gösterir.',c:`* NTC fan kontrolu
+V1 vcc 0 12
+V2 t 0 PWL(0 25 50 60 100 25)
+B1 vcc s I=V(vcc,s)/(10k*exp(3950*(1/(V(t)+273.15)-1/298.15)))
+R1 s 0 10k
+R2 s g 100k
+V3 ref 0 7.3
+B2 o 0 V=6*(1+tanh(500*(V(s)-V(ref))))
+R3 o g 1k
+C1 g 0 100n
+S1 fan 0 g 0 SWF
+R4 vcc fan 80
+.model SWF SW(Ron=0.02 Roff=1Meg Vt=3 Vh=0.5)
+.tran 0 100 0 50m
+.end`,b:'Eşik 7,3 V iken fan 37,5 °C\'de açılır, 33,7 °C\'de kapanır. Aradaki yaklaşık 4 °C fark histerezistir. R2\'yi (şemadaki R3) 1 MΩ yaparsan fark daralır.',f:'R(T) = 10k × exp(3950 × (1/T − 1/298,15)), T kelvin'},
+ mal:[['Karşılaştırıcı','LM393P, DIP-8',1,'Eşiği karşılaştırır',['d:lm393p-komparator-entegresi-pdip-8']],['NTC termistör','10 kΩ, B 3950',1,'Sıcaklık ölçer',['r:10kohm-ntc','m:ntc-10k-sicaklik-sensoru','k:10k-ntc-sensor']],['MOSFET','IRFZ44N, TO-220',1,'Fanı anahtarlar',['r:irfz44n-49a-55v-mosfet-to220','m:irfz44n-55v-49a-mosfet-to220']],['Fan','12 V, 40 × 40 mm',1,'Yük',['d:12v-40x40x10mm-006a-7000rpm-fan','k:marxlow-12v-fan-40x40x20mm']],['Diyot','1N4007',1,'Ters gerilim koruması',['d:1n4007-diyot-mic']],ADP,JACK,['Trimpot','3296W, 10 kΩ',1,'Eşik ayarı',[],'10k 3296W trimpot'],['Direnç, kondansatör','10 kΩ, 100 kΩ, 100 nF','2+1+1','Bölücü, histerezis, filtre',[],'10k direnç, 100k direnç, 100nF seramik']],
+ not:'NTC\'nin B değeri üründen ürüne değişir. Farklıysa eşiği trimpotla yeniden ayarla.',
+ on:['Fanı takmadan RV1 orta ucunu yaklaşık 7,3 V\'a ayarla.','NTC\'yi parmağınla ısıt, U1\'in 1. bacağının değiştiğini multimetreyle gör.','Fan sürekli titreyerek açılıp kapanıyorsa R3 bağlantısını kontrol et.'],ds:['lm393']},
+{id:'guc-olcer',ad:'INA219 + OLED güç ölçer',sev:'Başlangıç',sure:'1 hafta sonu',
+ oz:'Araya girdiği hattın gerilimini, akımını, gücünü ve harcanan enerjiyi ekrana yazan ölçü aleti.',
+ bag:'Küçük bir direnç üzerindeki gerilimden akım ölçmeyi öğretir. 12 bitlik özel ölçüm entegresi, Arduino\'nun kendi ADC\'sinden daha hassastır.',
+ bec:[['Ölçme tekniği',35],['KiCad çizimi',35],['Gömülü yazılım',30]],
+ blok:{n:[['a',0,0,'Kaynak','0–26 V'],['b',1,0,'Şönt','0,1 Ω, 2 W'],['c',2,0,'Yük','En çok 3,2 A'],['d',1,1,'INA219','I²C 0x40'],['e',2,1,'Arduino Nano','Hesap'],['f',3,1,'OLED','SSD1306 0,96"']],l:[['a','b'],['b','c'],['b','d'],['d','e'],['e','f']]},
+ sema:[80,40,[['ic',2,4,6,8,'J1','Kaynak',{R:['1:+@2','2:-@6']}],['W','10,6 20,6'],['G',10,10],['R',20,6,'r','R1','0.1Ω 2W'],['W','24,6 52,6'],['ic',54,4,6,8,'J2','Yük',{L:['1:+@2','2:-@6']}],['G',52,10],['ic',16,14,12,12,'U1','INA219AID',{T:['8:IN+@3','7:IN-@9'],L:['1:A1@4=GND','2:A0@7=GND','6:GND@10=GND'],R:['3:SDA@3=SDA','4:SCL@6=SCL','5:VS@9=+5V']}],['W','19,12 19,6'],['.',19,6],['W','25,12 25,6'],['.',25,6],['ic',41,14,12,12,'A1','Arduino Nano',{L:['5V@9=+5V','GND@11=GND'],R:['A4@3=SDA','A5@6=SCL']}],['ic',65,14,10,12,'DS1','OLED',{L:['SDA@3=SDA','SCL@6=SCL','VCC@8.5=+5V','GND@11=GND']}],['V',18,32,'+5V'],['C',18,32,'d','C1','100nF'],['G',18,36],['V',32,32,'+5V'],['R',32,32,'d','R2','4.7kΩ'],['N',32,36,'SDA','r'],['V',46,32,'+5V'],['R',46,32,'d','R3','4.7kΩ'],['N',46,36,'SCL','r']]],
+ kic:[['U1','Sensor_Energy:INA219AxD','Package_SO:SOIC-8_3.9x4.9mm_P1.27mm'],['U1 (küçük kılıf)','Sensor_Energy:INA219AxDCN','Package_TO_SOT_SMD:SOT-23-8'],['R1','Device:R','Resistor_SMD:R_2512_6332Metric'],['A1','MCU_Module:Arduino_Nano_v3.x','Module:Arduino_Nano'],['DS1','Connector_Generic:Conn_01x04','Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical'],['J1, J2','Connector:Screw_Terminal_01x02',TB],['R2, R3','Device:R',R8],['C1','Device:C',C8]],
+ adim:['Dikkat: INA219\'un SO-8 (D) ve SOT-23-8 (DCN) kılıflarında pin sırası farklıdır. Aldığın kılıfa uyan sembolü seç; şema SO-8\'e göre.','Şönt direncin iki ucundan U1\'e ayrı ince yollar çek (Kelvin bağlantı). Akım yolunun üzerinden ölçüm alırsan bakırın direnci sonuca karışır.','Akım yolunu en az 3 mm genişlikte çiz, IN+ ve IN− yollarını yan yana götür.','Hazır INA219 modülü kullanacaksan U1, R1 ve C1 zaten modülün üzerindedir; şemada tek bir 6 pinli başlık yeter.'],
+ kut:[['Adafruit INA219','Akım, gerilim, güç okuma'],['Adafruit SSD1306 ve Adafruit GFX','OLED çizimi'],['Wire','I²C, Arduino ile gelir']],
+ kod:['I²C tarayıcıyla iki adresi gör: INA219 0x40, OLED çoğunlukla 0x3C.','250 ms\'de bir gerilim, akım ve gücü oku.','mWh için güç × geçen süreyi topla, ekranda ayrı satırda göster.'],
+ mal:[['Akım sensörü modülü','INA219, 0,1 Ω şöntlü',1,'Breadboard sürümü',['r:ina219-i2c-3-2a-akim-sensoru','k:ina219-i2c-cift-yonlu-akim-sensoru-modulu']],['Akım sensörü entegresi','INA219AIDCNR, SOT-23-8',1,'Kendi PCB\'n için',['d:ina219aidcnr-smd-ic-219-akim-yonetimi-entegresi-sot23-8']],['OLED ekran','0,96" SSD1306 I²C',1,'Gösterge',['r:096-inch-i2c-oled-ekran-ssd1306','d:128x64-096-4-pin-oled-grafik-lcd-ekran-ssd1306-i2c-beyaz','k:096-i2c-oled-128x64-4pin-blue-black']],['Denetleyici','Arduino Nano',1,'Hesap ve ekran',['k:arduino-nano-klon-type-c','r:orijinal-arduino-nano']],['Şönt direnç','0,1 Ω, 2512, 2 W, %1',1,'Yalnızca PCB sürümü',[],'0.1 ohm 2512 2W %1'],['Direnç, kondansatör','4,7 kΩ, 100 nF','2+1','I²C çekme, filtre',[],'4.7k 0805, 100nF 0805']],
+ stl:{r:[],t:'Kutu için tek bir dosya seçmedim, çünkü ölçü kart boyutuna bağlı. PCB bitince KiCad\'den STEP dışa aktar (Dosya → Dışa aktar) ve kutuyu ona göre çiz. Baskı için PLA, katman 0,2 mm, doluluk %20 yeterli; OLED penceresini ekranın görünen alanına göre aç.'},
+ uy:'Bu alet yalnızca 26 V\'a kadar doğru gerilim içindir. Şebekeye (230 V) kesinlikle bağlama.',
+ on:['Yük bağlamadan J1 ile J2 artı uçları arasında yaklaşık 0,1 Ω, artı–eksi arasında açık devre gör.','Bilinen bir dirençle (ör. 5 V\'ta 10 Ω 5 W ≈ 0,5 A) sonucu multimetrenle karşılaştır.'],ds:['ina219']},
+{id:'usb-sarj',ad:'USB-C Li-ion şarj ve 5 V çıkış',sev:'Başlangıç',sure:'2 hafta sonu',
+ oz:'Tek 18650 pili USB-C\'den şarj eden, koruyan ve 5 V çıkış veren taşınabilir besleme kartı.',
+ bag:'Li-ion pili güvenle şarj etmeyi, korumayı ve 5 V\'a yükseltmeyi öğretir. Dört küçük bloktan oluştuğu için ilk SMD PCB\'n olmaya uygun.',
+ bec:[['Pil ve güç yönetimi',40],['PCB tasarımı',35],['SMD lehimleme',25]],
+ blok:{n:[['a',0,0,'USB-C','5 V giriş'],['b',1,0,'TP4056','500 mA şarj'],['c',2,0,'18650 pil','3,7 V Li-ion'],['d',3,0,'MT3608','5,1 V yükseltici'],['e',2,1,'DW01A','Pil koruması']],l:[['a','b'],['b','c'],['c','d'],['e','c']]},
+ sema:[108,51,[['ic',2,4,8,12,'J1','USB-C',{R:['A4,B9:VBUS@2=VBUS','A5:CC1@5','B5:CC2@8','A1,B12:GND@10=GND']}],['R',12,9,'r','R1','5.1k'],['W','16,9 18,9 18,13'],['R',12,12,'r','R2','5.1k'],['W','16,12 18,12'],['.',18,12],['G',18,13],['ic',30,4,12,18,'U1','TP4056',{L:['4:VCC@2=VBUS','8:CE@5=VBUS','2:PROG@8=PROG','1:TEMP@11=GND','3,9:GND@14=GND'],R:['5:BAT@2=VBAT','7:CHRG@6=LED_R','6:STDBY@10=LED_G']}],['N',10,20,'PROG','r'],['R',10,20,'d','R3','2.4kΩ'],['G',10,24],['V',56,4,'VBUS'],['R',56,4,'d','R4','1kΩ'],['X',56,8,'d','D1','kırmızı'],['N',56,12,'LED_R','r'],['V',68,4,'VBUS'],['R',68,4,'d','R5','1kΩ'],['X',68,8,'d','D2','yeşil'],['N',68,12,'LED_G','r'],['V',80,5,'VBUS'],['C',80,5,'d','C1','10µF'],['G',80,9],['V',90,5,'VBAT'],['C',90,5,'d','C2','10µF'],['G',90,9],['V',6,31,'VBAT'],['B',6,31,'d','BT1','18650'],['W','6,35 6,37'],['V',11,32,'VBAT'],['W','11,32 14,32'],['R',14,32,'r','R6','100Ω'],['W','18,32 24,32'],['C',20,32,'d','C3','100nF'],['.',20,32],['W','20,36 20,37'],['.',20,37],['W','6,37 24,37'],['W','6,37 6,39'],['.',6,37],['N',6,39,'B-','r'],['ic',26,29,12,14,'U2','DW01A',{L:['5:VCC@3','6:GND@8'],R:['2:CS@5'],B:['1:OD@3=OD','3:OC@9=OC']}],['R',40,34,'r','R7','1k'],['G',44,34],['N',52,35,'OC','l'],['Q',52,35,'Q2','AO3400A',1],['W','55,33 55,31 57,31'],['G',57,31],['W','55,37 55,40'],['N',52,42,'OD','l'],['Q',52,42,'Q1','AO3400A'],['N',55,44,'B-','r'],['V',70,25,'VBAT'],['W','70,25 73,25'],['L',73,25,'r','L1','22µH'],['W','77,25 86,25 86,31'],['ic',70,29,12,12,'U3','MT3608',{L:['5:IN@2=VBAT','4:EN@5=VBAT','2:GND@9=GND'],R:['1:SW@2','3:FB@8']}],['W','84,31 86,31'],['.',86,31],['S',86,31,'r','D3','SS34'],['W','90,31 102,31'],['N',102,31,'+5V','r'],['.',93,31],['R',93,31,'d','R8','75kΩ'],['W','93,35 93,38'],['W','84,37 93,37'],['.',93,37],['R',93,38,'d','R9','10kΩ'],['G',93,42],['.',100,31],['C',100,31,'d','C5','22µF'],['G',100,35],['V',74,45,'VBAT'],['C',74,45,'d','C4','22µF'],['G',74,49]]],
+ kic:[['U1','Battery_Management:TP4056-42-ESOP8','Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias'],['U2','Battery_Management:DW01A','Package_TO_SOT_SMD:SOT-23-6'],['U3','Regulator_Switching:MT3608','Package_TO_SOT_SMD:SOT-23-6'],['Q1, Q2','Transistor_FET:AO3400A','Package_TO_SOT_SMD:SOT-23'],['J1','Connector:USB_C_Receptacle_USB2.0_16P',UC],['BT1','Device:Battery_Cell','Battery:BatteryHolder_Keystone_1042_1x18650'],['L1','Device:L','Bobinin ölçüsüne göre seç'],['D3','Diode:SS34','Diode_SMD:D_SMA'],['R, C','Device:R, Device:C',R8+' ve '+C8]],
+ adim:['Pilin eksi ucu (B−) ile sistem toprağı (GND) aynı net değildir. Arada Q1 ve Q2 var; ikisini yanlışlıkla birleştirirsen koruma devre dışı kalır.','Q1 ve Q2\'nin savakları birbirine bakar. OD, B− tarafındaki Q1\'i; OC, GND tarafındaki Q2\'yi sürer.','R3 şarj akımını belirler: 2,4 kΩ ≈ 500 mA, 1,2 kΩ ≈ 1 A. Pilin izin verdiği şarj akımını aşma.','TEMP toprağa bağlanınca sıcaklık izleme kapanır. NTC\'li pil kullanırsan belgedeki bölücüyü ekle.','MT3608\'de SW–L1–D3–C5 döngüsünü küçült, R8 ve R9\'u FB bacağının dibine koy.','USB-C\'nin SH ucunu GND\'ye bağla; D+, D−, SBU1 ve SBU2 uçlarına X (bağlantı yok) işareti koy; bu kart yalnızca güç alır.'],
+ mal:[['Şarj entegresi','TP4056-42-ESOP8',1,'Li-ion şarj',['d:tp4056-42-smd-sop8-kontrol-entegresi','l:C16581']],['Koruma entegresi','DW01A, SOT-23-6',1,'Aşırı şarj ve deşarj',['l:C351410']],['MOSFET','AO3400A',2,'Koruma anahtarı',['l:C20917']],['Yükseltici','MT3608, SOT-23-6',1,'5 V üretir',['r:mt3608-smd-sot-23-6l-voltaj-regulator-entegresi','l:C84817']],['Güç bobini','LNP7850-220K, 22 µH 1,5 A',1,'Yükseltici bobini',['d:22uh-78x78-lnp7850-220k']],['Schottky diyot','SS34',1,'Yükseltici diyotu',['d:ss34-ht-3a-40v-schottky-diyot']],['Li-ion pil','18650, 2450 mAh',1,'Enerji deposu',['d:orion-18650p-37v-2450mah-12c-li-ion-pil','m:18650-pil']],YUVA,['USB-C konnektör','TYPE-C-31-M-12',1,'Şarj girişi',['l:C165948']],['Hazır modüller','TP4056 USB-C ve MT3608','1+1','PCB\'den önce breadboard denemesi',['d:tp4056-18650-lityum-pil-sarj-modulu-usb-tip-c','d:mt3608-2a-max-dc-dc-step-up-power-module-arduino']],['Direnç, kondansatör, LED','5,1k, 2,4k, 1k, 100 Ω, 75k, 10k; 100 nF, 10 µF, 22 µF','0805 set','Ayar ve filtre',[],'0805 direnç ve kondansatör seti']],
+ not:'Çıkıştan sürekli 0,5 A civarını hedefle. Bobin 1,5 A\'liktir ve pil boşaldıkça giriş akımı artar.',
+ uy:'Li-ion pili kısa devre etme, doğrudan üzerine lehim yapma, ters takma. İlk şarjı başında durarak, yanmaz bir yüzeyde yap. Pil ısınır veya şişerse hemen ayır.',
+ on:['Pil takmadan USB ver, BAT ucunda yaklaşık 4,2 V gör.','Koruma devresi pil ilk takıldığında kapalı kalabilir; USB\'yi kısa süre takmak onu açar.','Yükselticinin çıkışını 5,1 V olarak doğrulamadan ESP32 bağlama.'],ds:['tp','dw']},
+{id:'lm2596',ad:'LM2596 buck dönüştürücü kartı',sev:'Orta',sure:'2 hafta',
+ oz:'12 V\'u verimli biçimde 5 V\'a düşüren, 2 A hedefli anahtarlamalı güç kartı.',
+ bag:'12 V\'u az ısınarak 5 V\'a indirmeyi öğretir. LM317 projesindeki ısı kaybıyla karşılaştırınca anahtarlamalı beslemenin farkını görürsün.',
+ bec:[['Güç elektroniği',40],['PCB yerleşimi',35],['LTspice',25]],
+ blok:{n:[['a',0,0,'12 V giriş','C1 470 µF'],['b',1,0,'LM2596T-ADJ','150 kHz anahtar'],['c',2,0,'L1 ve D1','33 µH, 1N5822'],['d',3,0,'5 V çıkış','C2 330 µF'],['e',2,1,'Geri besleme','R1 1,5k, R2 4,7k']],l:[['a','b'],['b','c'],['c','d'],['d','e'],['e','b']]},
+ sema:[74,23,[['ic',2,7,5,7,'J1','12V',{R:['1:+@2','2:-@5']}],['W','9,9 18,9'],['W','9,12 10,12 10,13'],['G',10,13],['E',13,9,'d','C1','470µF'],['.',13,9],['G',13,13],['ic',20,6,12,8,'U1','LM2596T-ADJ',{L:['1:VIN@3'],R:['2:OUT@3','4:FB@6'],B:['3:GND@4','5:ON/OFF@9']}],['G',24,16],['G',29,16],['W','34,9 41,9'],['S',38,15,'u','D1','1N5822'],['W','38,11 38,9'],['.',38,9],['G',38,15],['L',41,9,'r','L1','33µH'],['W','45,9 64,9'],['E',48,9,'d','C2','330µF'],['.',48,9],['G',48,13],['R',57,9,'d','R2','4.7kΩ'],['.',57,9],['W','57,13 57,15'],['R',57,15,'d','R1','1.5kΩ'],['G',57,19],['W','34,12 35,12 35,18 54,18 54,14 57,14'],['.',57,14],['ic',66,7,6,7,'J2','5V',{L:['1:+@2','2:-@5']}],['W','64,12 64,13'],['G',64,13]]],
+ kic:[['U1','Regulator_Switching:LM2596T-ADJ','Package_TO_SOT_THT:TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm_Vertical'],['D1','Diode:1N5822','Diode_THT:D_DO-201AD_P15.24mm_Horizontal'],['L1','Device:L','Inductor_SMD:L_12x12mm_H8mm'],['C1, C2','Device:C_Polarized',CP],['R1, R2','Device:R',RT],['J1, J2','Connector:Screw_Terminal_01x02',TB]],
+ adim:['U1 pinleri: 1 = VIN, 2 = OUT, 3 = GND, 4 = FB, 5 = ON/OFF. ON/OFF ucu ters mantıklıdır; toprağa bağlıyken regülatör çalışır.','D1\'in katodu OUT düğümüne, anodu toprağa gider. Anahtar kapandığında bobin akımı buradan döner.','PCB\'de önce C1–U1–D1 döngüsünü yerleştir ve olabildiğince küçült. Anahtarlamalı kartın gürültüsünü en çok bu döngü belirler.','OUT düğümünü (U1.2–L1–D1) kısa ve geniş çiz. FB yolunu bobinin altından geçirme, doğrudan C2 ucundan al.','L1 footprint\'ini aldığın bobinin ölçüsüyle karşılaştır. PCS127 serisi 12 × 12 mm\'dir.'],
+ sp:{n:'Anahtarı sabit görev oranıyla (açık çevrim) çalıştırır, dalgalanmayı gösterir.',c:`* LM2596 guc kati, acik cevrim, 150 kHz
+V1 in 0 12
+Vg g 0 PULSE(0 5 0 20n 20n 3.03u 6.667u)
+S1 in sw g 0 SWM
+D1 0 sw DS
+L1 sw a 33u
+R1 a out 0.05
+C1 out b 330u
+R2 b 0 0.05
+RL out 0 2.5
+.model SWM SW(Ron=0.15 Roff=1Meg Vt=2.5 Vh=0.5)
+.model DS D(Is=1u N=1.05 Rs=0.03)
+.tran 0 12m 11.8m 100n
+.end`,b:'V(out) ortalaması 5,0 V, dalgalanması yaklaşık 30 mV. I(L1) 1,7 A ile 2,3 A arasında üçgen çizer. L1\'i 10 µH yapıp dalgalanmanın büyümesini izle.',f:'Vout = 1,23 × (1 + R2/R1) = 1,23 × (1 + 4,7/1,5) ≈ 5,08 V'},
+ mal:[['Buck regülatör','LM2596T-ADJ, TO-220-5',1,'Anahtarlama',['d:lm2596t-adj-ayarlanabilir-voltaj-regulatoru-to220-5','m:lm2596t-adj-to220-5-ayarli-voltaj-regulatoru']],['Güç bobini','PCS127-330K, 33 µH 3 A',1,'Enerji depolar',['d:33uh-12x12-pcs127-330k']],['Schottky diyot','1N5822, 3 A 40 V',1,'Serbest geçiş yolu',['d:1n5822-ht-30-amp-schottky-barrier-rectifiers-hottech','m:1n5822-3a-40v-diyot']],ADP,JACK,SOGUT,['Düşük ESR kondansatör','470 µF/35 V, 330 µF/25 V','1+1','Giriş ve çıkış',[],'470uF 35V low ESR, 330uF 25V low ESR'],['Direnç','1,5 kΩ ve 4,7 kΩ, %1','1+1','Çıkışı 5 V yapar',[],'1.5k %1 direnç, 4.7k %1 direnç'],['Hazır modül (kıyas için)','LM2596 modül',1,'Kendi kartınla karşılaştır',['k:lm2596-ayarlanabilir-dc-dc-voltaj-regulatoru']]],
+ not:'Bobin alırken dikkat: bazı mağaza adreslerinde "33uh" yazsa da ürün 3,3 µH olabiliyor. Üründe "330" kodu veya açıkça 33 µH yazmalı.',
+ on:['Çıkışa bir şey bağlamadan önce 5 V\'u multimetreyle doğrula.','D1 ve C1\'in yönünü iki kez kontrol et. Ters elektrolitik patlayabilir.','Yükü 0,2 A, 1 A, 2 A diye artır; her adımda U1 ve L1 sıcaklığına bak.'],ds:['lm2596']},
+{id:'esp32-c3',ad:'Kendi ESP32-C3 kartın',sev:'Orta',sure:'3–4 hafta',
+ oz:'USB-C\'den beslenen ve programlanan, sıfırdan çizilmiş küçük bir geliştirme kartı.',
+ bag:'Hazır geliştirme kartlarındaki her parçanın neden orada olduğunu çizerek öğretir. USB-C, regülatör ve anten yerleşimi tek kartta.',
+ bec:[['PCB tasarımı',45],['Dijital donanım',30],['SMD lehimleme',15],['Gömülü yazılım',10]],
+ blok:{n:[['a',0,0,'USB-C','5 V ve veri'],['b',1,0,'USBLC6-2','ESD koruması'],['c',2,0,'ESP32-C3','WROOM-02 modülü'],['d',3,0,'Pin başlıkları','GPIO çıkışları'],['e',1,1,'AMS1117-3.3','3,3 V regülatör'],['f',2,1,'Butonlar','EN ve BOOT']],l:[['a','b'],['b','c'],['c','d'],['a','e'],['e','c'],['f','c']]},
+ sema:[80,51,[['ic',2,4,10,18,'J1','USB-C',{R:['A4,B9:VBUS@2=VBUS','A5:CC1@5','B5:CC2@8','A6,B6:D+@11=USB_DP','A7,B7:D-@14=USB_DM','A1,B12:GND@16=GND']}],['R',14,9,'r','R1','5.1k'],['W','18,9 20,9 20,13'],['R',14,12,'r','R2','5.1k'],['W','18,12 20,12'],['.',20,12],['G',20,13],['ic',30,4,10,6,'U2','AMS1117-3.3',{L:['3:VI@3=VBUS'],R:['2:VO@3=+3V3'],B:['1:GND@5']}],['G',35,12],['V',54,6,'VBUS'],['C',54,6,'d','C1','10µF'],['G',54,10],['V',62,6,'+3V3'],['C',62,6,'d','C2','22µF'],['G',62,10],['V',70,6,'+3V3'],['C',70,6,'d','C3','100nF'],['G',70,10],['ic',30,18,10,9,'U3','USBLC6-2SC6',{L:['1:I/O1@2=USB_DP','3:I/O2@5=USB_DM','2:GND@7=GND'],R:['6:I/O1@2=MCU_DP','4:I/O2@5=MCU_DM','5:VBUS@7=VBUS']}],['ic',57,17,14,20,'U1','ESP32-C3-WROOM-02',{L:['1:3V3@2=+3V3','2:EN@5=EN','16:IO2@8=IO2','7:IO8@11=IO8','8:IO9@14=BOOT','9,19:GND@17=GND'],R:['14:IO19@2=MCU_DP','13:IO18@5=MCU_DM','11:RXD@8=RX','12:TXD@11=TX','3:IO4@14=LED']}],['V',8,32,'+3V3'],['R',8,32,'d','R3','10kΩ'],['W','8,36 8,39'],['.',8,37],['C',8,39,'d','C4','1µF'],['G',8,43],['W','8,37 22,37'],['N',22,37,'EN','r'],['.',17,37],['K',17,37,'d','SW1','RESET'],['G',17,41],['V',32,32,'+3V3'],['R',32,32,'d','R4','10kΩ'],['W','32,36 32,38'],['.',32,37],['W','32,37 36,37'],['N',36,37,'BOOT','r'],['K',32,38,'d','SW2','BOOT'],['G',32,42],['V',48,42,'+3V3'],['R',48,42,'d','R5','10kΩ'],['N',48,46,'IO8','r'],['V',58,42,'+3V3'],['R',58,42,'d','R6','10kΩ'],['N',58,46,'IO2','r'],['N',67,45,'LED','l'],['R',67,45,'r','R7','330'],['X',71,45,'r','D1',''],['G',75,45]]],
+ kic:[['U1','RF_Module:ESP32-C3-WROOM-02','RF_Module:ESP32-C3-WROOM-02'],['U2','Regulator_Linear:AMS1117-3.3','Package_TO_SOT_SMD:SOT-223-3_TabPin2'],['U3','Power_Protection:USBLC6-2SC6','Package_TO_SOT_SMD:SOT-23-6'],['J1','Connector:USB_C_Receptacle_USB2.0_16P',UC],['SW1, SW2','Switch:SW_Push','Button_Switch_SMD:SW_SPST_TL3342'],['R1–R7','Device:R',R8],['C1–C4','Device:C',C8],['D1','Device:LED','LED_SMD:LED_0805_2012Metric'],['Başlıklar','Connector_Generic:Conn_01x10','Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical (ihtiyaca göre)']],
+ adim:['Kabloları çekmek yerine L tuşuyla net etiketi kullan: aynı adı taşıyan iki uç bağlıdır. Şemadaki yeşil/mavi yazılar bu etiketlerdir.','J1 sembolündeki SH (kalıp) ucunu GND\'ye bağla, kullanılmayan SBU1 ve SBU2\'ye bağlantı yok işareti koy.','R1 ve R2 ayrı ayrı olmalı. CC1 ve CC2\'yi tek dirençte birleştirirsen bazı USB-C kablolar karta 5 V vermez.','IO2 ve IO8 yukarı çekili olmalı, IO9 açılışta yüksekse program çalışır, düşükse yükleme moduna geçer. BOOT butonu bunun içindir.','PCB\'de modülün anten ucunu kart kenarına getir; altında ve çevresinde bakır, yol ve GND dolgusu bırakma. Modül belgesindeki boşluk ölçüsünü uygula.','USB D+ ve D− yollarını yan yana, eşit uzunlukta çiz ve USBLC6\'yı konnektöre yakın koy.','C3\'ü modülün 3V3 bacağının dibine yerleştir. Alt katmanı tamamen GND yap.'],
+ kut:[['Arduino ESP32 çekirdeği','Kart olarak ESP32C3 Dev Module seç, USB CDC On Boot ayarını aç.'],['WiFi.h, BLEDevice.h','Çekirdekle birlikte gelir, ek kurulum istemez.']],
+ kod:['BOOT\'a basılı tutup RESET\'e basarak yükleme moduna geç.','İlk program olarak IO4\'teki LED\'i yak.','Ardından Wi-Fi ağlarını tara; sinyal gücünü (varsa) hazır bir ESP32 kartıyla karşılaştırıp anten yerleşimini değerlendir.'],
+ mal:[['Wi-Fi/BLE modülü','ESP32-C3-WROOM-02-N4',1,'Ana denetleyici',['l:C2934560']],['Regülatör','AMS1117-3.3, SOT-223',1,'3,3 V üretir',['d:ams1117-smd-3v3-dogrusal-voltaj-regulatoru','k:ams1117-smd-33v-voltaj-regulatoru']],['ESD koruması','USBLC6-2SC6',1,'USB hatlarını korur',['l:C7519']],['USB-C konnektör','TYPE-C-31-M-12',1,'Besleme ve veri',['l:C165948']],['SMD direnç','0805: 5,1 kΩ, 10 kΩ, 330 Ω','2+4+1','Çekme dirençleri, LED',[],'0805 direnç seti'],['SMD kondansatör','0805: 100 nF, 1 µF, 10 µF, 22 µF','4 çeşit','Filtre',[],'0805 kondansatör seti'],['Buton ve LED','TL3342 tipi buton, 0805 LED','2+1','Reset, boot, gösterge',[],'5.2x5.2 smd tact switch']],
+ not:'LCSC yurt dışından gönderir; kargo ve gümrük maliyetini sepette kontrol et. Kartı JLCPCB gibi bir üreticide bastırırken SMD dizgi de isteyebilirsin.',
+ on:['USB\'yi takmadan VBUS–GND ve 3V3–GND arasında kısa devre ölç.','İlk enerjide 3V3 hattını ölç: 3,2–3,4 V arası olmalı.','Bilgisayar kartı görmüyorsa önce U1\'in USB bacaklarının (13, 14) lehimine bak.'],ds:['c3','ams','usb']},
+{id:'pid-motor',ad:'Encoder\'lı DC motor PID kontrolü',sev:'Orta',sure:'3 hafta',
+ oz:'Yük değişse de istenen devri koruyan kapalı çevrim motor sürücüsü.',
+ bag:'Geri beslemeli kontrolü öğretir: encoder gerçek hızı ölçer, yazılım hedefle farkı kapatır. PID ayarının etkisini grafikte görürsün.',
+ bec:[['Kontrol teorisi',40],['Gömülü yazılım',30],['Güç ve PCB',30]],
+ blok:{n:[['a',0,0,'Bilgisayar','Python arayüzü'],['b',1,0,'NUCLEO-F411RE','PID, 1 kHz'],['c',2,0,'DRV8871','H köprüsü'],['d',3,0,'DC motor','JGB37-520'],['e',2,1,'Encoder','Hız geri beslemesi']],l:[['a','b'],['b','c'],['c','d'],['d','e'],['e','b']]},
+ sema:[88,34,[['ic',2,4,14,24,'A1','NUCLEO-F411RE',{R:['PA6:D12@3=PWM_A','PA7:D11@6=PWM_B','PA8:D7@10=ENC_A','PA9:D8@13=ENC_B','+3V3@17=+3V3','GND@20=GND']}],['ic',36,6,12,14,'U1','DRV8871DDA',{L:['3:IN1@3=PWM_A','2:IN2@6=PWM_B','4:ILIM@10'],T:['5:VM@10'],R:['6:OUT1@3','8:OUT2@9'],B:['1,7,9:GND@6']}],['V',46,4,'+12V'],['G',42,22],['W','34,16 29,16'],['R',29,16,'d','R1','30kΩ'],['G',29,20],['W','50,9 56,9 56,10'],['M',56,10,'d','M1','12V'],['W','50,15 56,15 56,14'],['ic',74,6,10,14,'J1','Encoder',{L:['A@3=ENC_A','B@6=ENC_B','VCC@9=+3V3','GND@12=GND']}],['V',54,24,'+12V'],['C',54,24,'d','C1','100nF'],['G',54,28],['V',64,24,'+12V'],['E',64,24,'d','C2','470µF'],['G',64,28]]],
+ kic:[['U1','Driver_Motor:DRV8871DDA','Package_SO:Texas_HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.4x3.1mm_ThermalVias'],['R1','Device:R',R8],['C1','Device:C',C8],['C2','Device:C_Polarized',CP],['M1','Motor:Motor_DC',TB],['J1','Connector_Generic:Conn_01x04','Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical'],['A1','Connector_Generic:Conn_01x10, Conn_01x08','Arduino başlık yerleşimi, 2,54 mm soket']],
+ adim:['U1\'in 9. pini alttaki ısı pedidir ve GND\'ye bağlanır. Footprint\'teki ısı via\'larını silme, soğutma buradan olur.','R1 akım sınırını belirler: I = 64 / R(kΩ). 30 kΩ yaklaşık 2,1 A verir.','C1\'i VM bacağının dibine, C2\'yi hemen arkasına koy.','Motor yollarını 2 mm yap, encoder yollarından uzak tut.','Encoder\'ı 3,3 V\'tan besle; böylece çıkışları STM32 için güvenli seviyede kalır.'],
+ kut:[['STM32Cube HAL','TIM3 PWM (PA6, PA7), TIM1 encoder modu (PA8, PA9)'],['pyserial ve matplotlib','Bilgisayarda hız grafiği']],
+ kod:['TIM1\'i encoder modunda çalıştırıp motoru elle çevirerek sayacı izle.','1 ms\'de bir hızı hesapla; önce yalnızca P, sonra PI dene.','Integral terimini çıkış doyumda iken dondur (anti-windup).','Python\'dan basamak referansı gönder, aşım ve yerleşme süresini çizdir. Aynı modeli MATLAB\'de kurup karşılaştır.'],
+ mal:[NUC,['Encoder\'lı motor','JGB37-520, 12 V',1,'Yük ve ölçüm',['r:jgb37-520-12v-1000rpm-encoderli-dc-motor','m:encoderli-dc-motorlar']],['Motor sürücü','DRV8871DDAR',1,'Özel PCB için entegre',[],'DRV8871DDAR (LCSC veya Özdisan)'],['Deneme modülü','TB6612FNG',1,'PCB gelmeden; sürekli 1 A civarında tut',['d:tb6612fng-dc-ve-step-motor-surucu-modulu','k:motor-surucu-1a-cift-dc-tb6612fng']],ADP,JACK,['Direnç, kondansatör','30 kΩ, 100 nF, 470 µF/25 V','1+1+1','Akım sınırı, filtre',[],'30k 0805, 100nF 0805, 470uF 25V']],
+ stl:{r:[],t:'JGB37-520 için motor yuvası: motorun flanş vida aralığını ürün çiziminden al ve basit bir L braket çiz. Hazır model ararsan "JGB37-520 motor mount" yaz. PETG, katman 0,2 mm, doluluk %50 iste.'},
+ on:['Motoru bağlamadan OUT1 ve OUT2\'yi ölç: IN1 = 1, IN2 = 0 iken OUT1 12 V olmalı.','Motoru sabitlemeden çalıştırma, ilk kalkışta fırlar.','Hız geri beslemesinin işareti tersse motor tam gaza çıkar. İlk PID denemesinde PWM\'i %30 ile sınırla.'],ds:['drv']},
+{id:'lora',ad:'LoRa hava istasyonu',sev:'Orta',sure:'3–4 hafta',
+ oz:'Sıcaklık, nem ve basıncı Wi-Fi olmadan uzaktaki bir alıcıya ileten iki parçalı istasyon.',
+ bag:'Wi-Fi olmayan yere veri taşımayı ve pille uzun süre çalışmayı öğretir. Menzili hesaplayıp gerçek ölçümle karşılaştırırsın.',
+ bec:[['Kablosuz haberleşme',40],['Gömülü yazılım',25],['Düşük güç tasarımı',20],['PCB tasarımı',15]],
+ blok:{n:[['a',0,0,'BME280','Sıcaklık, nem, basınç'],['b',1,0,'ESP32','Verici, derin uyku'],['c',2,0,'Ra-02','433 MHz LoRa'],['d',3,0,'Alıcı','ESP32 + Ra-02 + OLED'],['e',1,1,'Besleme','18650 ve 5 V kartı']],l:[['a','b'],['b','c'],['c','d'],['e','b']]},
+ sema:[90,38,[['ic',2,4,8,14,'U1','BME280 modülü',{R:['VCC@2=+3V3','GND@5=GND','SDA@8=SDA','SCL@11=SCL']}],['ic',26,4,14,26,'A1','ESP32 DevKit',{L:['3V3@3=+3V3','GND@6=GND','IO21@10=SDA','IO22@13=SCL','IO34@17=VBAT_OLC','5V@21=+5V'],R:['IO18@3=SCK','IO19@6=MISO','IO23@9=MOSI','IO5@12=NSS','IO14@15=RST','IO26@18=DIO0']}],['ic',58,4,14,26,'U2','Ra-02',{L:['12:SCK@3=SCK','13:MISO@6=MISO','14:MOSI@9=MOSI','15:NSS@12=NSS','4:RESET@15=RST','5:DIO0@18=DIO0','3:VDD@21=+3V3','1,2,9,16:GND@24=GND']}],['T',16,34,'VBAT ve +5V: USB-C şarj projesindeki karttan gelir'],['V',6,24,'VBAT'],['R',6,24,'d','R1','100kΩ'],['W','6,28 6,30'],['.',6,29],['R',6,30,'d','R2','100kΩ'],['G',6,34],['W','6,29 10,29'],['N',10,29,'VBAT_OLC','r'],['V',80,8,'+3V3'],['E',80,8,'d','C1','100µF'],['G',80,12],['V',80,20,'+3V3'],['C',80,20,'d','C2','100nF'],['G',80,24]]],
+ kic:[['U2','RF_Module:Ai-Thinker-Ra-02','RF_Module:Ai-Thinker-Ra-01-LoRa'],['A1','Connector_Generic:Conn_01x15 (2 adet)','Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical'],['U1','Connector_Generic:Conn_01x04','Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical'],['R1, R2','Device:R',R8],['C1','Device:C_Polarized','Capacitor_THT:CP_Radial_D5.0mm_P2.00mm'],['C2','Device:C',C8]],
+ adim:['Verici ve alıcı için tek PCB çiz; alıcıda BME280 yerine aynı I²C başlığına OLED tak.','Ra-02 yalnızca 3,3 V\'la çalışır, 5 V\'a bağlama. C1 ve C2\'yi modülün VDD bacağının yanına koy.','DevKit kartının iki pin sırası arasındaki mesafe modele göre değişir. Soketleri yerleştirmeden önce kendi kartını kumpasla ölç.','Anten konnektörünün altında ve çevresinde bakır bırakma, modülü kart kenarına koy.','R1–R2 bölücüsü 4,2 V\'u 2,1 V\'a indirir; ESP32 ADC\'si için güvenli.'],
+ kut:[['LoRa (Sandeep Mistry)','Ra-02 için basit gönder–al'],['Adafruit BME280','Sensör okuma'],['esp_sleep.h','Derin uyku, çekirdekle gelir']],
+ kod:['İki kartı yan yana koyup sayaç gönder ve RSSI değerini oku.','Ölçümü 12 baytlık bir pakete sığdır; metin yerine tamsayı gönder.','10 dakikada bir uyan, ölç, gönder, tekrar uyu.','Alıcıda paket numarasından kayıp oranını hesapla; mesafeye karşı RSSI grafiği çiz.'],
+ mal:[['LoRa modülü','Ra-02 (SX1278), 433 MHz',2,'Verici ve alıcı',['r:ra02-lora-modulu-antenli','d:ra-02-ipx-antenli-433mhz-lorawan-modulu']],['ESP32 kart','ESP32-DevKitC V4',2,'Denetleyici',['r:esp32-wroom32d-devkitv4']],['Hava sensörü','BME280 (BMP280 değil)',1,'BMP280 nem ölçmez',['d:bme280-i2c-basinc-sicaklik-ve-nem-sensoru','r:bme280-basinc-sicallik-ve-nem-sensoru-i2c','m:bme280-basinc-sicaklik-ve-nem-sensoru-i2cspi']],['Anten','433 MHz',2,'Modülle gelmiyorsa',['m:433-lora-kablolu-anten-145mm','k:433mhz-mini-anten-sma-duz']],['OLED ekran','0,96" SSD1306',1,'Alıcı göstergesi',['r:096-inch-i2c-oled-ekran-ssd1306']],['Pil','18650 Li-ion',1,'Verici beslemesi',['m:18650-pil','d:orion-18650p-37v-2450mah-12c-li-ion-pil']],YUVA,['Şarj ve 5 V modülleri','TP4056 USB-C ve MT3608','1+1','Pili şarj eder, 5 V üretir. Koruma devreli olanını (B+/B− yanında OUT+/OUT− uçları var) seç. USB-C şarj kartı projesini yaptıysan gerekmez',['d:tp4056-18650-lityum-pil-sarj-modulu-usb-tip-c','d:mt3608-2a-max-dc-dc-step-up-power-module-arduino']],['Direnç, kondansatör','100 kΩ, 100 µF, 100 nF','2+1+1','Pil ölçümü, filtre',[],'100k 0805, 100uF 16V, 100nF 0805']],
+ not:'Hazır DevKit kartının regülatörü ve LED\'i uykuda da akım çeker. Uzun pil ömrü için sonraki sürümde sitedeki "Kendi ESP32-C3 kartın" projesini kullanabilirsin.',
+ stl:{r:[],t:'Dış kutu için güneşi kesen, havayı geçiren panjurlu bir model seç; "Stevenson screen BME280" diye ara. Dışarıda PLA yumuşar, PETG veya ASA iste: katman 0,2 mm, doluluk %20, duvar en az 3 çizgi. Anten kutunun dışında veya plastik bölümde kalmalı.'},
+ uy:'Anten takılı değilken yayın yapma, modülün çıkış katı zarar görebilir. 433 MHz bandında izin verilen güç ve yayın süresini BTK\'nın kısa mesafeli cihaz kurallarından kontrol et.',
+ on:['Ra-02 VDD ucunda 3,3 V ölç.','Anteni tak, sonra enerji ver.','LoRa.begin başarısızsa önce NSS, RST ve DIO0 bağlantılarına bak.'],ds:['bme']},
+{id:'drone',ad:'ESP32 mikro drone',sev:'Usta',sure:'6–8 hafta',
+ oz:'Açık kaynaklı Flix projesini temel alan, 3D baskı gövdeli, fırçalı motorlu küçük drone. Senin katkın motor sürücü kartını KiCad\'de çizmek.',
+ bag:'Sensör okuma, motor sürme ve kontrolü tek projede birleştirir. Uçuş yazılımı hazır geldiği için sen donanıma ve ayara odaklanırsın.',
+ bec:[['Kontrol ve sensör birleştirme',35],['Gömülü yazılım',25],['Güç ve PCB',20],['Mekanik montaj',20]],
+ blok:{n:[['a',0,0,'Kumanda','Telefon veya gamepad'],['b',1,0,'ESP32 Mini','Flix yazılımı'],['c',2,0,'Motor kartı','4 × AO3400A'],['d',3,0,'Motorlar','4 × 8520, pervane'],['e',0,1,'MPU6050','İvme ve jiroskop'],['f',1,1,'1S LiPo','3,7 V 1000 mAh']],l:[['a','b'],['b','c'],['c','d'],['e','b'],['f','b']]},
+ sema:[92,34,[['ic',2,4,9,14,'U2','GY-521',{R:['VCC@2=+3V3','GND@5=GND','SCL@8=SCL','SDA@11=SDA']}],['ic',25,4,14,24,'A1','ESP32 Mini',{L:['3V3@3=+3V3','GND@6=GND','IO21@9=SDA','IO22@12=SCL','VCC@16=VBAT','IO32@20=VBAT_OLC'],R:['IO12@3=M0','IO13@6=M1','IO14@9=M2','IO15@12=M3']}],['T',47,3,'Motor kanalı × 4 (M0, M1, M2, M3)'],['N',49,16,'M0','l'],['W','49,16 55,16'],['R',51,16,'d','R1','10kΩ'],['.',51,16],['G',51,20],['Q',55,16,'Q1','AO3400A'],['G',58,18],['W','58,14 58,11'],['M',58,7,'d','M1','8520'],['V',58,7,'VBAT'],['W','58,11 66,11'],['.',58,11],['S',66,11,'u','D1','SS34'],['V',66,7,'VBAT'],['V',76,7,'VBAT'],['R',76,7,'d','R5','10kΩ'],['W','76,11 76,13'],['R',76,13,'d','R6','10kΩ'],['G',76,17],['W','76,12 79,12'],['.',76,12],['N',79,12,'VBAT_OLC','r'],['V',76,24,'VBAT'],['B',76,24,'d','BT1','1S LiPo'],['G',76,28],['V',85,24,'VBAT'],['E',85,24,'d','C1','470µF'],['G',85,28]]],
+ kic:[['Q1–Q4','Transistor_FET:AO3400A','Package_TO_SOT_SMD:SOT-23'],['D1–D4','Diode:SS34','Diode_SMD:D_SMA'],['R1–R6','Device:R',R8],['C1','Device:C_Polarized','Capacitor_THT:CP_Radial_D8.0mm_P3.50mm'],['M1–M4','Motor:Motor_DC','Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical'],['A1','Connector_Generic:Conn_01x10 (2 adet)','Connector_PinSocket_2.54mm:PinSocket_1x10_P2.54mm_Vertical'],['U2','Connector_Generic:Conn_01x04','Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical'],['BT1','Connector_Generic:Conn_01x02','Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical']],
+ adim:['Bir motor kanalını tam çiz: Q1, R1, D1, M1. Sonra bu kanalı bir hiyerarşik sayfaya (S tuşu) koyup dört kez kullan. Bu projenin asıl KiCad dersi budur.','R1 kapıyı toprağa çeker. ESP32 açılırken pinler boşta kaldığında motorların kendiliğinden dönmesini önler; atlama.','D1 Flix\'in orijinal şemasında yok, motorun ters gerilimine karşı benim ek önerim. Katodu VBAT\'a bakar.','Motor akım yollarını 2 mm ve üstü çiz. Motor toprağı ile sensör toprağını yalnızca pil girişinde birleştir.','JST-PH konnektör yaklaşık 2 A içindir. Dört motorun akımı bunu aşabilir; pil kablosunu doğrudan lehimlemek veya pilin MX2.0 konnektörünü kullanmak daha güvenli.','Kartı gövdenin orta kısmına sığacak şekilde Edge.Cuts katmanında çiz.'],
+ kut:[['Flix yazılımı','Uçuş kontrolü, Wi-Fi ve kumanda. Hazır derlenmiş dosyası da var.'],['FlixPeriph','Arduino Kütüphane Yöneticisi\'nden kurulur, IMU sürücüsü.'],['ESP32 çekirdeği','Arduino IDE\'de Flix belgesinde yazan sürümü kur.']],
+ kod:['Kart türünü WEMOS D1 MINI ESP32 seçip Flix\'i yükle. Sensör olmadan da "flix" adlı Wi-Fi ağı görünmeli.','MPU6050 için IMU_MODEL = 3, IMU_BUS = 1 (I²C) ayarla; IMU_PIN_SDA ve IMU_PIN_SCL değerlerini 21 ve 22 yap.','Konsolda ca komutuyla ivmeölçeri kalibre et.','Pervaneler takılı değilken mfr gibi motor test komutlarıyla yönleri doğrula. QGroundControl ile bağlan.'],
+ mal:[['ESP32 kart','ESP32 Mini (D1 Mini biçimi)',1,'Uçuş kontrolcüsü',['r:esp32-mini-wifi-bluetooth-gelistirme-karti']],['IMU','GY-521 (MPU6050)',1,'Açı ve dönüş hızı',['r:mpu6050-6-eksen-ivme-ve-gyro-sensoru-6-dof-3-axis-accelerometer-and-gyros','m:mpu6050-6-eksen-ivme-ve-gyro-sensoru-gy-521']],['Fırçalı motor','8520, 3,7 V',4,'2 saat yönü, 2 ters yön',['d:8520b-yuksek-hizli-mini-manyetik-drone-motoru','r:8520-2-adet-fpv-drone-motoru-yukseltilmis-fircali','m:8520-yuksek-hizli-drone-motoru']],['Pervane','55 mm (A ve B tipi)','1 set','Mil çapı motorla aynı olmalı',['m:55mm-mini-drone-pervane-seti']],['LiPo pil','1S 3,7 V, 1000 mAh, en az 25C',1,'Besleme',['r:37v-lipo-batarya-1050mah-25c','m:1s-37v-lipo-pil']],['MOSFET','AO3400A, SOT-23',4,'Motor anahtarı',['l:C20917']],['Schottky diyot','SS34',4,'Ters gerilim koruması',['d:ss34-ht-3a-40v-schottky-diyot']],['Direnç, kondansatör','10 kΩ 0805, 470 µF/10 V','6+1','Kapı çekme, bölücü, tampon',[],'10k 0805 direnç, 470uF 10V elektrolitik'],['LiPo şarj modülü','TP4056, 1 A, USB-C',1,'1S pili 4,2 V\'ta keser; ucunu pilin konnektörüne uydur, 1000 mAh altı pilde kullanma',['d:tp4056-18650-lityum-pil-sarj-modulu-usb-tip-c']],['Vida','M1,4 × 5 ve M3 × 5','4+2','Gövde ve kart montajı',[],'M1.4x5 vida, M3x5 vida'],['Baskı parçaları','Gövde, ESP32 tutucu, IMU pulu','1 takım','Dosyalar "3D baskı" bölümünde',[],'aşağıdaki dosyaları bastır']],
+ stl:{r:[['Ana gövde','1','flix-frame-1.1.stl','https://github.com/okalachev/flix/blob/master/docs/assets/flix-frame-1.1.stl'],['ESP32 tutucu','1','esp32-holder.stl','https://github.com/okalachev/flix/blob/master/docs/assets/esp32-holder.stl'],['IMU pulu','2','washer-m3.stl','https://github.com/okalachev/flix/blob/master/docs/assets/washer-m3.stl']],t:'Baskıcıya söyle: katman 0,2 mm, çizgi 0,4 mm, doluluk %100 (Flix\'in önerisi). Malzeme için PETG iste, PLA\'ya göre darbede daha az kırılır. Vidalar: 4 adet M1,4 × 5 ve 2 adet M3 × 5. Gövdedeki IMU delikleri GY-91\'e göredir; GY-521 için delik yerini STEP dosyasında değiştirt veya kartı çift taraflı köpük bantla sabitle.'},
+ uy:'LiPo pili delme, kısa devre etme, başında olmadan şarj etme. Motor testlerini pervanesiz yap. İlk uçuşu boş ve kapalı bir alanda, göz koruması takarak dene. Uçurmadan önce SHGM\'nin güncel İHA kurallarına bak.',
+ on:['Pil takılmadan her MOSFET\'in savak–kaynak arasını ölç; kısa devre olmamalı.','İlk enerjiyi USB\'den ver ve yalnızca Wi-Fi ağını gör.','Pili ilk kez pervaneler sökülüyken bağla. Motorlar kendiliğinden dönerse R1–R4\'ü kontrol et.'],ds:['flix','ao']},
+{id:'robot-el',ad:'Eldivenle kontrol edilen robot el',sev:'Usta',sure:'5–7 hafta',
+ oz:'Eldivendeki parmak hareketlerini beş servolu robot ele aktaran, bütün bağlantıları tek bir özel PCB\'de toplayan sistem.',
+ bag:'Beş sensörü okuyup beş servoyu aynı anda sürmeyi öğretir. PCA9685 ile donanımsal PWM, filtreli ölçüm ve ayrı servo beslemesi içerir.',
+ bec:[['PCB tasarımı',35],['Gömülü yazılım',25],['Mekanik montaj',25],['Sinyal işleme',15]],
+ blok:{n:[['a',0,0,'Eldiven','5 esneklik sensörü'],['b',1,0,'NUCLEO-F411RE','ADC ve filtre'],['c',2,0,'PCA9685','I²C → 16 PWM'],['d',3,0,'Robot el','5 × MG90S'],['e',2,1,'5 V 10 A','Yalnızca servolar']],l:[['a','b'],['b','c'],['c','d'],['e','d']]},
+ sema:[104,43,[['T',4,3,'Sensör kanalı × 5'],['V',8,6,'+3V3'],['R',8,6,'d','RF1','Flex 2.2"'],['W','8,10 8,12'],['.',8,11],['R',8,12,'d','R1','47kΩ'],['G',8,16],['W','8,11 17,11'],['C',15,11,'d','C1','100nF'],['.',15,11],['G',15,15],['N',17,11,'FLEX1','r'],['ic',34,4,14,22,'A1','NUCLEO-F411RE',{L:['PA0:A0@3=FLEX1','PA1:A1@6=FLEX2','PA4:A2@9=FLEX3','PB0:A3@12=FLEX4','PC1:A4@15=FLEX5'],R:['PB8:D15@3=SCL','PB9:D14@6=SDA','+3V3@9=+3V3','GND@12=GND']}],['ic',64,4,14,26,'U1','PCA9685PW',{L:['28:VDD@3=+3V3','26:SCL@6=SCL','27:SDA@9=SDA','23:OE@12=GND','14:VSS@15=GND','1-5,24:A0-A5@18=GND','25:EXTCLK@21=GND'],R:['6:LED0@3=PWM1','7:LED1@6=PWM2','8:LED2@9=PWM3','9:LED3@12=PWM4','10:LED4@15=PWM5']}],['T',93,3,'Servo × 5'],['ic',93,5,8,10,'J3','MG90S',{L:['1:PWM@2=PWM1','2:V+@5=+5V_S','3:GND@8=GND']}],['V',93,24,'+5V_S'],['E',93,24,'d','C2','1000µF'],['G',93,28],['ic',34,32,8,8,'J2','5V 10A',{R:['1:+@2=+5V_S','2:-@5=GND']}],['V',62,35,'+3V3'],['R',62,35,'d','R6','4.7kΩ'],['N',62,39,'SCL','r'],['V',74,35,'+3V3'],['R',74,35,'d','R7','4.7kΩ'],['N',74,39,'SDA','r']]],
+ kic:[['U1','Driver_LED:PCA9685PW','Package_SO:TSSOP-28_4.4x9.7mm_P0.65mm'],['A1','Connector_Generic:Conn_01x10, Conn_01x08, Conn_01x06','Arduino başlık yerleşimi, 2,54 mm soket'],['RF1–RF5','Connector_Generic:Conn_01x02','Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical'],['J3–J7','Connector_Generic:Conn_01x03','Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical'],['J2','Connector:Screw_Terminal_01x02',TB],['R1–R7','Device:R',R8],['C1 ve diğer 100 nF','Device:C',C8],['C2','Device:C_Polarized',CP]],
+ adim:['Bir sensör kanalını hiyerarşik sayfa yap ve beş kez kullan; FLEX1–FLEX5 etiketlerini sayfa pinlerinden ver.','PCA9685\'in adres pinlerinin (A0–A5) hepsi toprakta olunca I²C adresi 0x40 olur. OE toprakta değilse çıkış vermez.','+5V_S ve +3V3 ayrı hatlardır, birbirine bağlama; yalnızca GND ortaktır. Ortak besleme, servoların titremesinin en sık nedenidir.','Servo besleme yolunu 3 mm veya bakır dolgu olarak çiz, C2\'yi servo başlıklarının yanına koy.','Kartı NUCLEO\'nun Arduino başlıklarına oturan bir kalkan (shield) olarak tasarla; başlık aralıklarını kartın çiziminden al.'],
+ kut:[['STM32Cube HAL','ADC (DMA ile 5 kanal), I2C1'],['PCA9685 sürücüsü','Hazır kütüphane şart değil; belgesindeki birkaç register\'ı I²C ile yazarak kendin sürebilirsin.']],
+ kod:['5 ADC kanalını DMA ile 100 Hz\'de oku.','Her kanala üstel ortalama uygula: y = y + 0,2 × (x − y).','Açılışta el açık ve yumruk konumlarını kaydederek her parmak için min–maks kalibrasyonu yap.','PCA9685\'i 50 Hz\'e ayarla. MG90S için 0,5–2,4 ms darbe aralığına eşle, uçlarda pay bırak.'],
+ mal:[NUC,['PWM sürücü','PCA9685PW, TSSOP-28',1,'Özel PCB için entegre',['l:C2678753']],['PCA9685 modülü','16 kanal I²C',1,'PCB gelmeden deneme için',['r:pca9685-16-kanal-i2c-pwmservo-surucu-karti-klon','d:pca9685-16-kanal-12-bit-pwmservo-i2c-surucu-modul','m:16-kanal-i2c-pwmservo-surucu-karti-pca9685']],['Servo','MG90S','5 + 1 yedek','Her parmağa bir servo',['d:mg90s-servo-motor','m:tower-pro-mg90s-rc-servo-motor','k:tower-pro-mg90s-servo-motor']],['Esneklik sensörü','2,2 inç flex',5,'Parmak bükülmesini ölçer',['r:305-flex-sensor','d:short-flexbend-sensor-adafruit']],['Servo beslemesi','5 V 10 A adaptör',1,'5 servo aynı anda zorlanınca yeterli kalır',['d:5v-10a-kapali-tip-switch-mode-adaptor','k:5v-10a-metal-kasa-adaptor']],['Direnç, kondansatör','47 kΩ, 4,7 kΩ, 100 nF, 1000 µF/10 V','5+2+6+1','Bölücü, I²C, filtre',[],'47k 0805, 4.7k 0805, 100nF 0805, 1000uF 10V'],['Eldiven','İnce, parmağa oturan örgü eldiven',1,'Esneklik sensörleri üzerine dikilir',[],'ince örgü iş eldiveni'],['Örgü misina','0,8 mm civarı, esnemeyen tip','10 m','Servo hareketini parmağa taşır',[],'örgü (PE) misina'],['Baskı parçaları','El ve ön kol','1 takım','Ölçü ve malzeme için "3D baskı" bölümüne bak',[],'aşağıdaki dosyaları bastır']],
+ stl:{r:[['El ve ön kol','Sayfadaki liste','InMoov Hand and Forearm','https://inmoov.fr/hand-and-forarm/']],t:'InMoov, el ve ön kol için hazır bir başlangıç. Baskı için önerim PETG veya PLA, katman 0,2 mm, doluluk %30; parça adetlerini ve lisansı kaynak sayfadan kontrol et. InMoov daha büyük servolar için tasarlanmıştır, MG90S yuvası için ölçüyü uyarlaman gerekir.'},
+ on:['Servo beslemesini takmadan önce +5V_S ile +3V3 arasında bağlantı olmadığını ölç.','Önce tek servoyla başla, 1,5 ms orta konumu doğrula.','Mekanik sınırda zorlanan servo sürekli yüksek akım çeker ve yanar; yazılımda uç sınırı koy.'],ds:[]},
+{id:'esc',ad:'Fırçasız motor sürücü (ESC)',sev:'Usta',sure:'6–8 hafta',
+ oz:'Üç fazlı fırçasız motoru sensörsüz, altı adımlı komütasyonla döndüren sürücü kartı.',
+ bag:'Fırçasız motorun üç fazını sırayla sürmeyi öğretir. Yarım köprü, kapı sürücü ve akım koruması bir arada; büyük motorlara geçişin temeli.',
+ bec:[['Güç elektroniği',35],['Motor kontrolü',30],['PCB tasarımı',20],['LTspice',15]],
+ blok:{n:[['a',0,0,'NUCLEO-F411RE','TIM1, 3 PWM'],['b',1,0,'3 × IR2104','Kapı sürücü'],['c',2,0,'6 × IRFZ44N','Üç faz köprüsü'],['d',3,0,'BLDC motor','A2212 1000 KV'],['e',2,1,'BEMF ölçümü','33k / 10k bölücü'],['f',1,1,'Akım ölçümü','5 mΩ, INA181']],l:[['a','b'],['b','c'],['c','d'],['d','e'],['e','a']]},
+ sema:[98,40,[['T',4,3,'Tek faz; üç kez tekrarlanır (A, B, C)'],['ic',20,8,12,14,'U1','IR2104',{L:['1:VCC@2=+12V','2:IN@5=PWM_A','3:SD@8=EN_A','4:COM@11=GND'],R:['8:VB@2','7:HO@5','6:VS@8','5:LO@11']}],['V',38,4,'+12V'],['S',38,4,'d','D1','SS34'],['W','34,10 38,10 38,8 42.5,8'],['.',38,8],['C',42.5,8,'r','C1','1µF'],['W','46.5,8 47,8 47,16'],['.',47,16],['W','34,13 48,13'],['R',48,13,'r','R1','10Ω'],['W','52,13 54,13'],['Q',54,13,'Q1','IRFZ44N'],['W','57,11 57,8'],['V',57,8,'+12V'],['W','34,16 57,16'],['.',57,16],['W','57,15 57,20'],['W','57,18 63,18'],['.',57,18],['N',63,18,'FAZ_A','r'],['W','34,19 36,19 36,22 48,22'],['R',48,22,'r','R2','10Ω'],['W','52,22 54,22'],['Q',54,22,'Q2','IRFZ44N'],['W','57,24 57,27'],['.',57,25],['W','57,25 61,25'],['N',61,25,'ISENSE','r'],['R',57,27,'d','R5','5mΩ'],['G',57,31],['V',78,6,'FAZ_A'],['R',78,6,'d','R3','33kΩ'],['W','78,10 78,12'],['.',78,11],['W','78,11 82,11'],['N',82,11,'BEMF_A','r'],['R',78,12,'d','R4','10kΩ'],['G',78,16],['ic',76,23,10,11,'U4','INA181A1',{L:['3:IN+@2=ISENSE','4:IN-@5=GND','5:REF@8=GND'],R:['1:OUT@2=I_ADC','6:V+@5=+3V3','2:GND@8=GND']}],['V',14,30,'+12V'],['E',14,30,'d','C2','470µF'],['G',14,34],['V',26,30,'+12V'],['C',26,30,'d','C3','1µF'],['G',26,34]]],
+ kic:[['U1–U3','Driver_FET:IR2104','Package_DIP:DIP-8_W7.62mm'],['Q1–Q6','Transistor_FET:IRF540N (değeri IRFZ44N yaz)','Package_TO_SOT_THT:TO-220-3_Vertical'],['U4','Amplifier_Current:INA181','Package_TO_SOT_SMD:SOT-23-6'],['D1–D3','Diode:SS34','Diode_SMD:D_SMA'],['R5','Device:R','Resistor_SMD:R_2512_6332Metric'],['Dirençler','Device:R',R8],['C1, C3','Device:C','Capacitor_SMD:C_1206_3216Metric'],['C2','Device:C_Polarized',CP],['Motor çıkışı','Connector:Screw_Terminal_01x03','TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal']],
+ adim:['Bir fazı hiyerarşik sayfa yap, üç kez kullan. Q1 ve Q2\'yi içeren yarım köprü tek yerde düzeltilmiş olur. R5, U4 ve C2 ortaktır, sayfanın dışında kalır.','C1 ve D1 bootstrap devresidir: alt MOSFET iletimdeyken C1 dolar, sonra üst MOSFET\'in kapısını besler. Bu yüzden üst anahtarı %100 açık tutma; görev oranını en çok %95 yap.','IR2104 besleme ucuna 10–20 V ister. 3S pil 10 V\'un altına düşerse sürücü kapanabilir; ilk sürümde 12 V sabit kaynak kullan.','Lojik 1 eşiği 3 V\'tur. NUCLEO\'nun 3,3 V çıkışı bunu az bir payla geçer; giriş yollarını kısa ve gürültüden uzak tut.','Akım döngüsünü (C2–Q1–Q2–R5) küçült. Güç toprağı ile sinyal toprağını R5\'in alt ucunda birleştir.','R5\'in iki pedinin iç kenarından U4\'e iki ayrı ince yol çek (Kelvin bağlantı). Device:R_Shunt sembolünü kullanma; dört bacaklıdır, iki pedli 2512 footprint\'iyle uyuşmaz.'],
+ sp:{n:'Tek yarım köprüyü 20 kHz PWM ve 0,5 µs ölü zamanla çalıştırır.',c:`* ESC yarim kopru, bootstrap, 20 kHz
+V1 vm 0 12
+V2 hi 0 PULSE(0 5 0 50n 50n 29.4u 50u)
+V3 lo 0 PULSE(0 5 30u 50n 50n 18.9u 50u)
+S1 vm sw hi 0 SWM
+S2 sw 0 lo 0 SWM
+D1 sw vm DB
+D2 0 sw DB
+D3 vm bst DF
+C1 bst sw 1u
+R1 bst sw 12k
+L1 sw a 60u
+R2 a e 0.3
+V4 e 0 5.5
+C2 sw 0 1n
+.model SWM SW(Ron=0.02 Roff=1Meg Vt=2.5 Vh=0.5)
+.model DB D(Is=1n N=1.2 Rs=0.01)
+.model DF D(Is=10n N=1.8 Rs=0.5)
+.tran 0 4m 3.8m 200n
+.end`,b:'I(L1) yaklaşık 3,6–6,0 A arasında dalgalanır, ortalaması 4,8 A. V(bst)−V(sw) 12 V civarında sabit kalır; C1\'i 10 nF yapınca düşüşü görürsün.',f:'Ortalama faz gerilimi ≈ görev oranı × 12 V; akım = (faz gerilimi − zıt EMK) / R'},
+ kut:[['STM32Cube HAL','TIM1 PWM (PA8, PA9, PA10), ADC tetiklemesi'],['SimpleFOC','Sonraki adım olarak alan yönlendirmeli kontrol: docs.simplefoc.com']],
+ kod:['Önce motorsuz, üç fazın kapı sinyallerini osiloskop veya lojik analizörle doğrula.','Rotoru bir faza kilitle, sonra sabit artan frekansla açık çevrim döndür.','Yaklaşık %15 hızdan sonra BEMF\'in sıfır geçişini yakala ve 30° sonra komütasyon yap.','I_ADC eşiği aşınca üç SD ucunu birden düşüren hızlı koruma yaz.'],
+ mal:[['Yarım köprü sürücü','IR2104PBF, DIP-8',3,'MOSFET kapılarını sürer',['d:ir2104pbf-mosfet-surucu-entegresi-dip8','m:ir2104pbf-dip-8-mosfet-surucu-entegresi']],['MOSFET','IRFZ44N, TO-220','6 + 2 yedek','Üç faz köprüsü',['r:irfz44n-49a-55v-mosfet-to220','m:irfz44n-55v-49a-mosfet-to220']],['Fırçasız motor','A2212, 1000 KV',1,'Yük',['d:a2212-quadcopter-1000kv-fircasiz-motor','m:emax-xa2212-980kv-fircasiz-dc-motor']],NUC,['Schottky diyot','SS34',3,'Bootstrap',['d:ss34-ht-3a-40v-schottky-diyot']],['Akım yükselteci','INA181A1IDBVR',1,'20 kat kazanç; 10 A → 1 V',[],'INA181A1IDBVR (LCSC veya Özdisan)'],['Şönt direnç','5 mΩ, 2512, 2 W',1,'Akım ölçümü',[],'5 mohm 2512 2W'],['Direnç, kondansatör','10 Ω, 33 kΩ, 10 kΩ, 1 µF/50 V, 470 µF/35 V','6+3+3+6+1','Kapı, bölücü, filtre',[],'10 ohm 0805, 33k 0805, 10k 0805, 1uF 50V 1206, 470uF 35V'],['Ayarlı güç kaynağı','0–30 V, 5 A, akım sınırlı',1,'İlk denemeler için şart; pahalıysa okul laboratuvarını dene',['r:0-30-volt-5-amper-ayarli-guc-kaynagi-ps-305d','k:sunline-sl-3005-ayarlanabilir-30v-5a-dc-guc-kaynagi']]],
+ uy:'Yüksek akım ve dönen parça içerir. İlk denemeleri pervanesiz, akım sınırı 1 A\'e ayarlı laboratuvar kaynağıyla yap. LiPo pili ancak akım koruması çalıştıktan sonra bağla. Göz koruması tak.',
+ on:['Her fazda Q1 ve Q2\'nin savak–kaynak direncini ölç; biri kısa devreyse enerji verme.','Motor bağlı değilken 12 V ver; boşta akım birkaç on mA\'i geçmemeli.','MOSFET\'ler motorsuzken ısınıyorsa hemen kapat: üst ve alt anahtar birlikte iletimdedir.'],ds:['ir','ina181']},
+{id:'patch-anten',ad:'2,4 GHz PCB patch anten',sev:'Usta',sure:'4 hafta',
+ oz:'2,45 GHz patch anteni hesaplayıp CST\'de ince ayar yapıyor, KiCad\'de üretime hazırlayıp gerçek bir modülle test ediyorsun.',
+ bag:'Bir antenin ölçüsünü hesaplamayı, simülasyonu ve gerçek ölçümü karşılaştırmayı öğretir. Antenin kendisi doğrudan PCB bakırıdır.',
+ bec:[['RF ve anten',50],['PCB üretimi',25],['Ölçme tekniği',25]],
+ blok:{n:[['a',0,0,'El hesabı','W, L, besleme girintisi'],['b',1,0,'CST Studio','S11 ve ışıma'],['c',2,0,'KiCad','Bakır ve kart sınırı'],['d',3,0,'Üretim','FR4 1,6 mm'],['e',3,1,'NanoVNA','S11 ölçümü'],['f',2,1,'nRF24L01+','Menzil denemesi']],l:[['a','b'],['b','c'],['c','d'],['d','e']]},
+ patch:1,
+ kic:[['J1','Connector:Conn_Coaxial','Connector_Coaxial:SMA_Amphenol_132289_EdgeMount'],['Patch ve besleme','Sembol gerekmez','Kendi footprint\'in: F.Cu üzerinde çokgen'],['Toprak düzlemi','GND','B.Cu üzerinde dolgu (zone)']],
+ adim:['Footprint Editor\'de "patch_2450" adlı yeni bir footprint aç. Patch, girinti ve beslemeyi tek bir özel şekilli ped olarak F.Cu\'da çiz.','CST geometrisini DXF olarak dışa aktarıp KiCad\'e almak elle çizmekten daha güvenli: Dosya → İçe aktar → Grafikler.','Alt katmanın tamamını GND dolgusu yap. Üst katmanda patch çevresine GND dolgusu koyma, frekansı kaydırır.','Lehim maskesini patch üzerinden kaldır (F.Mask açıklığı) veya CST modeline maskeyi ekle.','Üreticinin FR4 kalınlığı ve εr değerini kontrol et. εr\'nin 4,2 ile 4,6 arasında oynaması rezonansı onlarca MHz kaydırır; bu yüzden aynı karta L değeri ±0,5 mm farklı üç anten koy.','SMA konnektörün toprak ayaklarını alt düzleme bol via ile bağla.'],
+ kut:[['CST Studio Suite veya openEMS','Anten simülasyonu. CST erişimin yoksa openEMS ücretsiz ve açık kaynaktır.'],['RF24 (TMRh20)','Menzil denemesinde paket kaybını sayar']],
+ kod:['İki Arduino ve iki nRF24L01+ ile 1000 paket gönderip kaybı ölç.','Bir uçta orijinal anteni, sonra kendi patch antenini kullan.','Anteni 15° adımlarla döndürüp sinyal başarımını kaydet, CST\'deki polar çizimle üst üste koy.'],
+ mal:[['Çift yüzlü FR4','1,6 mm',1,'Evde ilk deneme',['d:cift-tarafli-epoxy-plaket']],['SMA konnektör','Kart kenarı tipi',3,'Besleme',['k:sma-konnektor-duz-kenar-pcb-jack']],['Test modülü','nRF24L01+ PA LNA, SMA antenli',2,'Menzil denemesi',['r:nrf24l01-pa-lna-sma-anten-24ghz-kablosuz-haberlesme-modulu','m:nrf24l01-pa-lna-sma-anten-24ghz-kablosuz-habe']],['Vektör ağ analizörü','NanoVNA-F V3 (6 GHz)',1,'S11 ölçümü; pahalıysa üniversite laboratuvarını dene',['m:nanovna-f-v3-1mhz-6ghz-vektor-ag-spektrum-analizoru']],['Arduino','Arduino Nano',2,'Menzil denemesinde iki uç',['k:arduino-nano-klon-type-c','r:orijinal-arduino-nano']],['nRF24L01 adaptörü','3,3 V regülatörlü soket',2,'PA/LNA modülünün akımını Nano\'nun 3,3 V ucu karşılamaz',[],'nRF24L01 adaptör modülü'],['SMA kablo','SMA erkek – SMA erkek, 50 cm',1,'Kendi antenini modüle bağlar; RP-SMA olmasın',[],'RG316 SMA erkek erkek 50cm'],['PCB üretimi','2 katman, 1,6 mm FR4','5 adet','Hassas kenarlar için',[],'JLCPCB, PCBWay']],
+ not:'NanoVNA alırken frekans aralığına bak: NanoVNA-H gibi 900 MHz\'lik modeller 2,4 GHz\'i ölçemez. Modülün konnektörü RP-SMA olabilir, SMA ile uyuşmaz; almadan önce kontrol et.',
+ on:['Ölçümden önce NanoVNA\'yı 2,3–2,6 GHz aralığında açık, kısa ve 50 Ω ile kalibre et.','Hedef: 2,45 GHz\'te S11 −10 dB\'den düşük.','Rezonans düşükse patch uzunluğunu her iki uçtan eşit kısalt; yaklaşık 1 mm, frekansı 80 MHz kadar yükseltir.'],
+ uy:'PA/LNA modülünü antensiz çalıştırma. 2,4 GHz\'te yönlü anten toplam yayın gücünü artırır; modülü en düşük güç ayarında kullan.',ds:[]}
+];
+
+/* ---------- Patch anten çizimi (mm, ölçekli) ---------- */
+const PA=(()=>{const c=299.792458,f=2.45,er=4.4,h=1.6,l0=c/f,W=l0/2*Math.sqrt(2/(er+1)),ee=(er+1)/2+(er-1)/2/Math.sqrt(1+12*h/W),dl=.412*h*(ee+.3)*(W/h+.264)/((ee-.258)*(W/h+.8)),L=l0/2/Math.sqrt(ee)-2*dl,g=W/(120*l0)*(1-(2*Math.PI*h/l0)**2/24),R=1/(2*g),y=L/Math.PI*Math.acos(Math.sqrt(50/R));return{W,L,y,ee,R}})();
+const n1=v=>v.toFixed(1).replace('.',',');
+const patch=()=>{const s=6,G=62,o=70,cx=o+G*s/2,x=cx-PA.W*s/2,y=60+8*s,b=y+PA.L*s,fw=3.06*s/2,gp=1.5*s,iy=b-PA.y*s,e=60+G*s*.92;
+ return `<svg viewBox="0 0 640 ${e+50}" style="min-width:560px;max-width:820px" role="img" aria-label="Ölçülü patch anten çizimi">
+<rect class="p" x="${o}" y="60" width="${G*s}" height="${e-60}"/><path d="M${x} ${y}H${x+PA.W*s}V${b}H${cx+fw+gp}V${iy}H${cx+fw}V${e}H${cx-fw}V${iy}H${cx-fw-gp}V${b}H${x}Z" class="pf"/>
+<path class="w" d="M${x} ${y-14}H${x+PA.W*s}M${x} ${y-20}v12M${x+PA.W*s} ${y-20}v12M${o+G*s+20} ${y}V${b}M${o+G*s+14} ${y}h12M${o+G*s+14} ${b}h12M${x-14} ${iy}V${b}M${x-20} ${iy}h12M${x-20} ${b}h12"/>
+<text x="${cx}" y="${y-22}" text-anchor="middle" font-size="14">W = ${n1(PA.W)} mm</text><text x="${o+G*s+32}" y="${(y+b)/2}" font-size="14">L = ${n1(PA.L)} mm</text>
+<text x="${x-22}" y="${(iy+b)/2-4}" text-anchor="end" font-size="13">Girinti</text><text x="${x-22}" y="${(iy+b)/2+12}" text-anchor="end" font-size="13">${n1(PA.y)}</text>
+<text x="${cx+22}" y="${e-14}" font-size="14">50 Ω hat, 3,1 mm</text><text x="${o}" y="46" font-size="14">F.Cu patch, B.Cu tam GND, FR4 1,6 mm (εr 4,4)</text><text x="${cx}" y="${e+24}" text-anchor="middle" font-size="14">J1 SMA, kart kenarı</text><text class="num" x="${o+G*s+32}" y="${b+30}" font-size="13">Boşluk 1,5 mm</text></svg>`;};
+
+/* ---------- Hafta hesabı. YEREL=true arkadaş sürümüdür: 1. hafta dosyanın ilk açıldığı haftadır, kayıtlar tarayıcıda durur. ---------- */
+const YEREL=true;
+const BAS=(()=>{if(!YEREL)return [2026,11,28];const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);let b=[d.getFullYear(),d.getMonth(),d.getDate()];
+ try{const k='proje-foyu-baslangic',e=JSON.parse(localStorage.getItem(k)||'null');if(Array.isArray(e)&&e.length===3&&e.every(Number.isInteger)&&new Date(...e)<=d)b=e;else localStorage.setItem(k,JSON.stringify(b))}catch{}return b})();
+const hafta=(d=new Date())=>Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(...BAS))/6048e5);
+const sira=(d)=>((hafta(d)%PRJ.length)+PRJ.length)%PRJ.length;
+const tarih=n=>new Date(BAS[0],BAS[1],BAS[2]+n*7).toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
+const semaSvg=p=>p.patch?patch():draw(...p.sema,p.ad+' devre şeması');
+
+/* ---------- Tamamlanan projeler: veritabanında tamam/<proje id> = {tarih:'YYYY-AA-GG'} ---------- */
+let kayit={},durum='yukleniyor',db=null,mesgul=false;
+const iki=n=>String(n).padStart(2,'0');
+const bugun=()=>{const d=new Date();return `${d.getFullYear()}-${iki(d.getMonth()+1)}-${iki(d.getDate())}`};
+const gecerli=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);if(!m)return false;const d=new Date(+m[1],m[2]-1,+m[3]);return d.getMonth()===m[2]-1&&s>='2020-01-01'&&s<=bugun()};
+const gun=s=>{const [y,a,g]=s.split('-').map(Number);return new Date(y,a-1,g).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})};
+/* Haftanın projesi tamamlandıysa sıradaki tamamlanmamış projeye geçer; hepsi bittiyse null */
+const oneri=d=>{const s=sira(d);for(let k=0;k<PRJ.length;k++){const p=PRJ[(s+k)%PRJ.length];if(!kayit[p.id])return p}return null};
+const ek=n=>n%10===0?({10:'u',20:'si',30:'u',40:'ı',50:'si',60:'ı',70:'i',80:'i',90:'ı'})[n%100]||'ü':['','i','si','ü','ü','i','sı','si','i','u'][n%10];
+const sayac=()=>{const n=PRJ.filter(p=>kayit[p.id]).length;return durum==='yukleniyor'?'Tamamlananlar yükleniyor…':durum==='yok'?'Tamamlanan kayıtlarına şu an ulaşılamıyor.':n?`${PRJ.length} projeden ${n}'${ek(n)} tamamlandı.`:'Henüz tamamlanan proje yok.'};
+const mesaj=s=>{const e=$('#tmesaj');if(e)e.textContent=s};
+const tamamHtml=`<div class="tam" id="tam"><p id="tdurum" class="done" aria-live="polite"></p><div class="row" id="tduzen" hidden><label for="ttarih">Tarihi değiştir</label><input type="date" id="ttarih" min="2020-01-01"><button class="btn g" id="tgeri">Geri al</button></div><button class="btn" id="tbtn">Projeyi tamamladım</button><p id="tmesaj" class="sm" aria-live="polite"></p></div>`;
+const tamamCiz=()=>{const e=$('#tam');if(!e)return;const r=kayit[e.dataset.id],hazir=durum==='hazir';
+ $('#tdurum').textContent=hazir&&r?`Proje ${gun(r)} tarihinde tamamlandı.`:'';
+ $('#tduzen').hidden=!(hazir&&r);$('#tbtn').hidden=!hazir||!!r;
+ $('#tbtn').disabled=$('#tgeri').disabled=mesgul;
+ const i=$('#ttarih');i.max=bugun();if(r&&document.activeElement!==i)i.value=r;
+ if(durum==='yukleniyor')mesaj('Kayıtlar yükleniyor…');
+ if(durum==='yok')mesaj(YEREL?'Tarayıcın bu dosyanın kayıt tutmasına izin vermiyor. Dosyayı başka bir tarayıcıda aç.':'Tamamlandı kaydına ulaşılamadı. Bu özellik claude.ai linkinde, hesabın açıkken çalışır.');};
+const yaz=async(id,t)=>{if(!db||mesgul)return;mesgul=true;mesaj('Kaydediliyor…');tamamCiz();
+ try{const d=db.doc('tamam/'+id);if(t)await d.set({tarih:t});else await d.delete();
+  const y={...kayit};if(t)y[id]=t;else delete y[id];kayit=y;mesaj(t?'Kaydedildi.':'Geri alındı, proje yeniden listede.');
+ }catch{mesaj('Kaydedilemedi. Bağlantını kontrol edip tekrar dene.')}
+ mesgul=false;tamamCiz();
+ const b=kayit[id]?$('#tgeri'):$('#tbtn');if(b&&document.activeElement===document.body)b.focus({preventScroll:true});};
+const tamamBagla=p=>{$('#tam').dataset.id=p.id;
+ $('#tbtn').onclick=()=>yaz(p.id,bugun());$('#tgeri').onclick=()=>yaz(p.id,null);
+ $('#ttarih').onchange=e=>{const v=e.target.value;if(v===kayit[p.id])return;if(!gecerli(v)){mesaj('Bugün veya daha eski, geçerli bir tarih seç.');return}yaz(p.id,v)};
+ $('#ttarih').onblur=e=>{if(kayit[p.id]&&!gecerli(e.target.value))e.target.value=kayit[p.id]};
+ tamamCiz();};
+const yenile=()=>{tamamCiz();if($('#oneri')){const p=oneri();if($('#oneri').dataset.id!==(p?p.id:'bitti'))oneriCiz();$('#sayac').textContent=sayac();const l=liste();if(l!==sonListe)$('#liste').innerHTML=sonListe=l}};
+const baglan=v=>{db=v;if(!db){durum='yok';yenile();return}
+ db.collection('tamam').onSnapshot(s=>{const y={};s.docs.forEach(d=>{const t=d.data()?.tarih;if(typeof t==='string'&&/^\d{4}-\d\d-\d\d$/.test(t))y[d.id]=t});
+  if(s.metadata?.fromCache&&!s.docs.length&&durum!=='hazir')return;
+  const ilk=durum!=='hazir';kayit=y;durum='hazir';if(ilk)mesaj('');yenile();},()=>{durum='yok';yenile()});};
+
+/* Arkadaş sürümünün kaydı: aynı arayüz, veritabanı yerine localStorage */
+const yerelDb=()=>{const K='proje-foyu-tamam';let cb=()=>{};
+ const oku=()=>{try{const o=JSON.parse(localStorage.getItem(K));return o&&typeof o==='object'?o:{}}catch{return{}}},ver=()=>cb({metadata:{fromCache:false},docs:Object.entries(oku()).map(([id,v])=>({id,data:()=>v}))}),koy=o=>{localStorage.setItem(K,JSON.stringify(o));ver()};
+ try{localStorage.setItem(K+'-deneme','1');localStorage.removeItem(K+'-deneme')}catch{return null}
+ addEventListener('storage',e=>{if(e.key===K||e.key===null)ver()});
+ return{doc:p=>{const id=p.split('/')[1];return{set:async v=>koy({...oku(),[id]:v}),delete:async()=>{const o=oku();delete o[id];koy(o)}}},collection:()=>({onSnapshot:f=>{cb=f;ver()}})}};
+
+/* ---------- Görünümler ---------- */
+const bars=p=>p.bec.map(([a,v])=>`<div class="sk"><span>${esc(a)}</span><b>%${v}</b><i><u style="width:${v}%"></u></i></div>`).join('');
+const facts=p=>`<div class="facts"><span>Seviye: ${p.sev}</span><span>Süre: ${p.sure}</span><span>3D baskı: ${p.stl?'var':'yok'}</span><span>LTspice: ${p.sp?'var':'yok'}</span></div>`;
+let filtre='Tümü',sonListe='';
+const zaman=(p,k)=>kayit[p.id]?`<span class="done">Tamamlandı: ${gun(kayit[p.id])}</span>`:p===oneri()?'<span class="now">Bu hafta</span>':`<span class="mut">${tarih(hafta()+k)} haftası</span>`;
+const liste=()=>{const s=sira();return PRJ.map((p,i)=>[p,(i-s+PRJ.length)%PRJ.length]).filter(([p])=>filtre==='Tümü'||p.sev===filtre).map(([p,k])=>`<li><a href="#${p.id}">${zaman(p,k)}<div><h3>${esc(p.ad)}</h3><p class="sm">${esc(p.oz)}</p></div><span class="sm">${p.sev}, ${p.sure}${p.stl?', 3D baskı':''}</span></a></li>`).join('')};
+const oneriCiz=()=>{const p=oneri(),e=$('#oneri');e.dataset.id=p?p.id:'bitti';
+ e.innerHTML=p?`<div class="hero a"><div><p class="lead">Bu hafta şunu yapmaya ne dersin?</p><h1>${esc(p.ad)}</h1><p>${esc(p.oz)}</p>${facts(p)}${bars(p)}<a class="btn" href="#${p.id}">Projeyi aç</a></div><div class="fig" tabindex="0" role="region" aria-label="Haftanın şeması">${semaSvg(p)}</div></div>`:`<div style="padding:34px 0 40px"><p class="lead">Tebrikler</p><h1>Bütün projeleri tamamladın</h1><p>Aşağıdaki listeden istediğin projeye geri dönebilirsin. Sırada yeni projeler eklemek var.</p></div>`;};
+const ana=()=>{document.title='Haftalık proje föyü';sonListe=liste();
+ $('#app').innerHTML=`<div id="oneri"></div>
+<section><h2>Bütün projeler</h2><p id="sayac" aria-live="polite">${sayac()}</p><div class="fil" role="group" aria-label="Zorluk filtresi">${['Tümü','Başlangıç','Orta','Usta'].map(f=>`<button class="btn g" data-f="${f}" aria-pressed="${f===filtre}">${f}</button>`).join('')}</div><ul class="list" id="liste">${sonListe}</ul></section>`;oneriCiz();
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filtre=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#liste').innerHTML=sonListe=liste()});};
+const ol=a=>`<ol>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+const ORTAK=['Yeni proje aç, kâğıt bilgilerini (başlık, tarih, sürüm) doldur.','Sembolleri A ile ekle, W ile hat çek, V ile değer yaz, R ile döndür.','Besleme ve GND hatlarına PWR_FLAG koy; yoksa ERC "power input not driven" uyarısı verir.','Footprint\'leri tablodaki adlarla ata, ERC\'yi çalıştırıp hataları sıfırla.','F8 ile PCB\'ye aktar, yerleştir, yolları çiz, GND dolgusu ekle, DRC\'yi çalıştır.','Gerber ve delik dosyalarını üretip siparişten önce Gerber görüntüleyicide kontrol et.'];
+const detay=p=>{document.title=p.ad;const S=[];const add=(id,t,h)=>S.push([id,t,h]);
+ add('blok','Blok diyagramı',`<div class="fig" tabindex="0" role="region" aria-label="Blok diyagramı">${block(p.blok,p.ad+' blok diyagramı')}</div>`);
+ add('sema',p.patch?'Anten çizimi':'Devre şeması',`<div class="fig" tabindex="0" role="region" aria-label="Şema">${semaSvg(p)}</div><p class="sm mut" style="margin-top:10px">${p.patch?`2,45 GHz için hesaplanan başlangıç ölçüleri (εeff ${n1(PA.ee)}, kenar direnci yaklaşık ${Math.round(PA.R)} Ω). Üretimden önce CST\'de ince ayar yap.`:'Küçük sayılar pin numarasıdır. Aynı adı taşıyan renkli etiketler birbirine bağlıdır. Telefonda şemayı yana kaydırabilirsin.'}</p>`);
+ add('kicad','KiCad çizim rehberi',`<table class="stack"><thead><tr><th>Eleman</th><th>Sembol (kütüphane:ad)</th><th>Footprint</th></tr></thead><tbody>${p.kic.map(r=>`<tr><td data-l="Eleman">${esc(r[0])}</td><td data-l="Sembol"><code>${esc(r[1])}</code></td><td data-l="Footprint"><code>${esc(r[2])}</code></td></tr>`).join('')}</tbody></table><div class="two" style="margin-top:22px"><div><h3>Bu projede dikkat et</h3>${ol(p.adim)}</div><div><h3>Her projede aynı sıra</h3>${ol(ORTAK)}</div></div>`);
+ if(p.sp)add('ltspice','LTspice simülasyonu',`<div class="two"><div><p>${esc(p.sp.n)}</p><ol><li>Netlist'i kopyala, <code>${p.id}.cir</code> adıyla düz metin olarak kaydet.</li><li>LTspice'ta aç ve Run'a bas.</li><li>Grafik penceresinde aşağıdaki sinyalleri seç.</li></ol><h3>Görmen gereken</h3><p>${esc(p.sp.b)}</p><h3>Hesap</h3><p>${esc(p.sp.f)}</p></div><div><pre id="net">${esc(p.sp.c)}</pre><button class="btn" id="kop">Netlist'i kopyala</button> <span id="kopd" aria-live="polite" class="sm"></span></div></div>`);
+ if(p.kut)add('yazilim','Yazılım kütüphaneleri',`<div class="two"><div>${p.kut.map(k=>`<h3>${esc(k[0])}</h3><p>${esc(k[1])}</p>`).join('')}</div><div><h3>Kodun ana adımları</h3>${ol(p.kod)}</div></div>`);
+ const mlz=a=>`<div class="box">${a.map(m=>`<div class="item"><h3>${esc(m[0])}: ${esc(m[1])}</h3><p class="sm">Adet: ${esc(m[2])}. ${esc(m[3])}.</p>${m[4].length?`<div class="tags">${m[4].map(shop).map(s=>`<a class="tag" href="${esc(s[1])}" target="_blank" rel="noopener">${s[0]}</a>`).join('')}</div>`:`<p class="sm mut">Mağazada ara: ${esc(m[5])}</p>`}</div>`).join('')}</div>`;
+ add('malzeme','Malzemeler',`${mlz(p.mal)}<details class="takim"><summary>Sıfırdan başlıyorsan: ortak takımlar (${TAKIM.length} kalem)</summary><p>Bunları bir kez al, bütün projelerde kullan.</p>${mlz(TAKIM)}</details>${p.not?`<p style="margin-top:14px">${esc(p.not)}</p>`:''}`);
+ if(p.stl)add('baski','3D baskı',`${p.stl.r.length?`<table class="stack"><thead><tr><th>Parça</th><th>Adet</th><th>Dosya</th></tr></thead><tbody>${p.stl.r.map(r=>`<tr><td data-l="Parça">${esc(r[0])}</td><td data-l="Adet">${esc(r[1])}</td><td data-l="Dosya"><a href="${esc(r[3])}" target="_blank" rel="noopener">${esc(r[2])}</a></td></tr>`).join('')}</tbody></table>`:''}<p style="margin-top:14px">${esc(p.stl.t)}</p>`);
+ add('enerji','İlk enerjiden önce',`${p.uy?`<div class="warn"><h3>Güvenlik</h3><p>${esc(p.uy)}</p></div>`:''}${ol(p.on)}${p.ds.length?`<p>Belgeler: ${p.ds.map(k=>`<a href="${DS[k][1]}" target="_blank" rel="noopener">${DS[k][0]}</a>`).join(', ')}</p>`:''}`);
+ $('#app').innerHTML=`<div class="hero"><div><h1>${esc(p.ad)}</h1><p>${esc(p.oz)}</p><p>${esc(p.bag)}</p>${facts(p)}${tamamHtml}</div><div><h2>Seni nerede geliştirir</h2>${bars(p)}<p class="sm mut">Ölçüm değil, proje işinin alanlara tahmini dağılımı.</p></div></div><nav class="toc" aria-label="Bölümler">${S.map(s=>`<a href="#${p.id}" data-s="${s[0]}">${s[1]}</a>`).join('')}</nav>${S.map(s=>`<section id="b-${s[0]}"><h2>${s[1]}</h2>${s[2]}</section>`).join('')}<section><a class="btn g" href="#">Bütün projelere dön</a></section>`;tamamBagla(p);
+ document.querySelectorAll('[data-s]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#b-'+a.dataset.s).scrollIntoView()});
+ if(p.sp)$('#kop').onclick=async()=>{try{await navigator.clipboard.writeText(p.sp.c);$('#kopd').textContent='Kopyalandı.'}catch{const r=document.createRange();r.selectNodeContents($('#net'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#kopd').textContent='Metin seçildi, Ctrl+C ile kopyala.'}};};
+const yol=()=>{const p=PRJ.find(x=>'#'+x.id===location.hash);$('#hafta').textContent=tarih(hafta())+' haftası';p?detay(p):ana();scrollTo(0,0)};
+addEventListener('hashchange',yol);yol();
+setTimeout(()=>{if(durum==='yukleniyor'){durum='yok';yenile()}},10000);
+if(YEREL)baglan(yerelDb());else if(window.claude?.use)window.claude.use('db').then(baglan,()=>baglan(null));else baglan(null);
+window.TEST={PRJ,sira,hafta,PA,shop,DS,baglan,oneri,ek};
+}
+</script>
+</body>
+</html>
