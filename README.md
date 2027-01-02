@@ -4,6 +4,8 @@
 
 Her hafta bir elektronik projesi öneren ve o projeyi KiCad'de çizmeyi adım adım anlatan rehber. Kurulum istemez, tek bir HTML dosyasıdır.
 
+> **Not:** Bu proje, Claude Code'u öğrenmek ve test etmek amacıyla yapılmıştır.
+
 ![Ana sayfa: haftanın projesi, beceri yüzdeleri ve devre şeması](docs/gorseller/ana-sayfa.png)
 
 ## Her projede neler var?
@@ -60,6 +62,7 @@ Her hafta bir elektronik projesi öneren ve o projeyi KiCad'de çizmeyi adım ad
 |---|---|
 | `arkadas-surumu.html` | Herkesin kullanabileceği sürüm |
 | `index.html` | claude.ai üzerinde çalışan asıl sürüm; tamamlanan projeleri orada saklar |
+| [`PRD.md`](PRD.md) | Ürün gereksinimleri: amaç, kapsam, özellikler ve yol haritası |
 
 ## Nasıl yapıldı?
 
@@ -67,4 +70,4 @@ Site, [Claude Code](https://claude.com/claude-code) ile birlikte geliştirildi. 
 
 ## Uyarı
 
-Devreyi kurmadan önce pinleri ve değerleri üreticinin datasheet'iyle karşılaştır. Li-ion pil, motor ve yüksek akım içeren projelerde sayfadaki güvenlik notlarını oku. Mağaza bağlantıları ve stoklar zamanla değişebilir.
+Devreler fiziksel olarak kurulup denenmedi. Devreyi kurmadan önce pinleri ve değerleri üreticinin datasheet'iyle karşılaştır. Li-ion pil, motor ve yüksek akım içeren projelerde sayfadaki güvenlik notlarını oku. Mağaza bağlantıları ve stoklar zamanla değişebilir.
